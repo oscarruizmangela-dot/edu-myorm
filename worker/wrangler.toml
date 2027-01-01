@@ -1,0 +1,13 @@
+name = "edu-myorm"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "oscarruizmangela-dot/edu-myorm"
+WORKFLOW = "dades.yml"
+ORIGENS = "https://edu.myorm.es,http://localhost:8765"
+MINUTS_ENTRE_LECTURES = "10"
+
+# Secrets (npx wrangler secret put ...):
+#   GH_TOKEN      token de GitHub (fine-grained) només per a edu-myorm, amb permís «Actions: Read and write»
+#   EDU_PASSWORD  contrasenya del botó «Actualitza»
