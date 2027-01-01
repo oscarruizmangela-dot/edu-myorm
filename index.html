@@ -125,7 +125,7 @@
   <div class="grid2">
     <div class="panel"><h3>Per tema</h3><p>Barres: engagement mitjà · etiqueta: nombre de tuits.</p><div class="cv" id="gLliga"></div></div>
     <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv" id="gHora"></div></div>
-    <div class="panel ample"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text.</p><div class="cv" id="gFormat"></div></div>
+    <div class="panel ample"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text. Barres: engagement mitjà · etiqueta: visualitzacions mitjanes i nombre de tuits.</p><div class="cv" id="gFormat"></div></div>
   </div>
 
   <h2 id="tuits">Cada tuit</h2>
@@ -307,11 +307,13 @@
         series:[{type:"bar",data:H.map(function(a){return a.length? +mitjana(a.map(function(t){return t.er})).toFixed(2) : 0}),itemStyle:{color:"rgba(249,24,128,.75)",borderRadius:[3,3,0,0]}}]});
       var F={}; sel.forEach(function(t){var k=t.tipus+" · "+t.media;(F[k]=F[k]||[]).push(t)});
       var fk=Object.keys(F).sort(function(a,b){return F[b].length-F[a].length});
-      grafic("gFormat",{grid:{left:120,right:60,top:30,bottom:24},legend:{top:0,textStyle:{color:TC["--mut"]},itemWidth:10,itemHeight:10},
-        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=ps[0].name;return "<b>"+esc(k)+"</b> · "+F[k].length+" tuits<br>Engagement "+pf.format(ps[0].value)+" %<br>👁 "+nf.format(ps[1].value)+" de mitjana"}}),
-        xAxis:[eixValor("engagement %",{}),eixValor("vistes",{splitLine:{show:false}})], yAxis:{type:"category",data:fk,axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
-        series:[{name:"Engagement %",type:"bar",barMaxWidth:12,itemStyle:{color:"#00ba7c",borderRadius:[0,3,3,0]},data:fk.map(function(k){return +mitjana(F[k].map(function(t){return t.er})).toFixed(2)})},
-                {name:"Visualitzacions mitjanes",type:"bar",xAxisIndex:1,barMaxWidth:12,itemStyle:{color:"rgba(29,155,240,.55)",borderRadius:[0,3,3,0]},data:fk.map(function(k){return Math.round(mitjana(F[k].map(function(t){return t.m.v})))})}]});
+      var fmt = function(k){var a=F[k];return {er:+mitjana(a.map(function(t){return t.er})).toFixed(2),v:Math.round(mitjana(a.map(function(t){return t.m.v}))),n:a.length}};
+      fk.sort(function(a,b){return fmt(a).er-fmt(b).er});
+      grafic("gFormat",{grid:{left:130,right:190,top:10,bottom:24},
+        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=ps[0].name,x=fmt(k);return "<b>"+esc(k)+"</b> · "+x.n+" tuits<br>Engagement "+pf.format(x.er)+" %<br>👁 "+nf.format(x.v)+" visualitzacions de mitjana"}}),
+        xAxis:eixValor("",{axisLabel:{color:TC["--mut"],formatter:function(v){return v+" %"}}}), yAxis:{type:"category",data:fk,axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
+        series:[{type:"bar",barMaxWidth:18,itemStyle:{color:"#00ba7c",borderRadius:[0,4,4,0]},data:fk.map(function(k){return fmt(k).er}),
+          label:{show:true,position:"right",color:TC["--mut"],formatter:function(p){var x=fmt(p.name);return pf.format(x.er)+" % · 👁 "+nf.format(x.v)+" · "+x.n+(x.n===1?" tuit":" tuits")}}}]});
     }
     gT.on("datazoom",function(){var o=gT.getOption().dataZoom[0];rang.ini=o.startValue;rang.fi=o.endValue;
       if(o.start<=0.01&&o.end>=99.99){rang.ini=null;rang.fi=null}
