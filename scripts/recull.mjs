@@ -7,7 +7,7 @@ import { classifica } from "./temes.mjs";
 
 const HANDLE = process.env.HANDLE || "EduRuizzz";
 const MAX = Number(process.env.MAX_ITEMS || 40);
-const TOKEN = process.env.APIFY_TOKEN;
+const TOKEN = (process.env.APIFY_TOKEN || "").trim();
 const ACTOR = "feedminer~x-tweet-scraper";
 if (!TOKEN) throw new Error("Falta el secret APIFY_TOKEN");
 
