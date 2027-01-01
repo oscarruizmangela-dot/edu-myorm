@@ -67,6 +67,8 @@ perfil.foto = a.profilePicture || perfil.foto;
 perfil.descripcio = a.description || perfil.descripcio || "";
 perfil.creat = a.createdAt ? new Date(a.createdAt).toISOString() : perfil.creat || "2022-09-01T06:59:37.000Z";
 perfil.lectures.push({ d: ara, seguidors: a.followers ?? null, seguits: a.following ?? null, tuits: a.statusesCount ?? null });
+// Una sola lectura per dia (la darrera), encara que s'executi més d'una vegada
+perfil.lectures = Object.values(Object.fromEntries(perfil.lectures.map((l) => [l.d.slice(0, 10), l])));
 perfil.actualitzat = ara;
 
 await writeFile("data/tuits.json", JSON.stringify(tuits, null, 1));
