@@ -1,14 +1,15 @@
 // Recull els tuits recents d'un compte d'X amb Apify i els acumula a data/.
 // - data/tuits.json: cada tuit amb les seves mètriques de l'última lectura i l'historial de lectures.
 // - data/perfil.json: seguidors, seguits i tuits del compte a cada lectura.
-// Cost: feedminer/x-tweet-scraper, 0,12 $ per 1.000 tuits (40 tuits cada dia ≈ 0,15 $ al mes).
+// Cost: hyperbach/x-tweet-scraper (dona les visualitzacions), 0,13 $ per 1.000 tuits + 0,002 $ per execució
+// (40 tuits cada dia ≈ 0,22 $ al mes, dins el crèdit gratuït d'Apify).
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { classifica } from "./temes.mjs";
 
 const HANDLE = process.env.HANDLE || "EduRuizzz";
 const MAX = Number(process.env.MAX_ITEMS || 40);
 const TOKEN = (process.env.APIFY_TOKEN || "").trim();
-const ACTOR = "feedminer~x-tweet-scraper";
+const ACTOR = "hyperbach~x-tweet-scraper";
 if (!TOKEN) throw new Error("Falta el secret APIFY_TOKEN");
 
 const llegeix = async (f, def) => { try { return JSON.parse(await readFile(f, "utf8")); } catch { return def; } };
@@ -19,7 +20,7 @@ const res = await fetch(`https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dat
   body: JSON.stringify({ twitterHandles: [HANDLE], maxItems: MAX }),
 });
 if (!res.ok) throw new Error(`Apify ${res.status}: ${(await res.text()).slice(0, 300)}`);
-const items = (await res.json()).filter((x) => x && x.id && x.createdAt && (x.author?.userName || "").toLowerCase() === HANDLE.toLowerCase());
+const items = (await res.json()).filter((x) => x && x.id && x.createdAt && (!x.record_type || x.record_type === "tweet") && (x.author?.userName || "").toLowerCase() === HANDLE.toLowerCase());
 console.log(`Apify: ${items.length} tuits de @${HANDLE}`);
 if (!items.length) process.exit(0);
 
@@ -30,7 +31,7 @@ const perfil = await llegeix("data/perfil.json", { compte: HANDLE, lectures: [] 
 
 const tipusMedia = (x) => {
   const m = x.extendedEntities?.media || x.media || [];
-  const t = (Array.isArray(m) ? m : []).map((e) => e.type || e.media_type || "").join(" ");
+  const t = [x.mediaType || "", ...(Array.isArray(m) ? m : []).map((e) => e.type || e.media_type || "")].join(" ");
   return /video|gif/.test(t) ? "vídeo" : t ? "imatge" : "text";
 };
 
@@ -51,6 +52,7 @@ for (const x of items) {
   };
   if (!prev) nous++;
   base.m = m;
+  base.media = tipusMedia(x);
   const ult = base.historial[base.historial.length - 1];
   if (!ult || JSON.stringify([ult.v, ult.l, ult.rt, ult.r, ult.q, ult.b]) !== JSON.stringify([m.v, m.l, m.rt, m.r, m.q, m.b])) base.historial.push({ d: ara, ...m });
   tuits.tuits[x.id] = base;
@@ -60,8 +62,8 @@ tuits.actualitzat = ara;
 const a = items[0].author || {};
 perfil.nom = a.name || perfil.nom;
 perfil.foto = a.profilePicture || perfil.foto;
-perfil.descripcio = a.description ?? perfil.descripcio;
-perfil.creat = a.createdAt ? new Date(a.createdAt).toISOString() : perfil.creat;
+perfil.descripcio = a.description || perfil.descripcio || "";
+perfil.creat = a.createdAt ? new Date(a.createdAt).toISOString() : perfil.creat || "2022-09-01T06:59:37.000Z";
 perfil.lectures.push({ d: ara, seguidors: a.followers ?? null, seguits: a.following ?? null, tuits: a.statusesCount ?? null });
 perfil.actualitzat = ara;
 
