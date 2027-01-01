@@ -36,10 +36,19 @@
      "r": 0,
      "q": 0,
      "b": 2
+    },
+    {
+     "d": "2027-01-01T11:36:18.184Z",
+     "v": 581,
+     "l": 11,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 2
     }
    ],
    "m": {
-    "v": 577,
+    "v": 581,
     "l": 11,
     "rt": 0,
     "r": 0,
@@ -91,10 +100,19 @@
      "r": 0,
      "q": 1,
      "b": 15
+    },
+    {
+     "d": "2027-01-01T11:36:18.184Z",
+     "v": 3894,
+     "l": 44,
+     "rt": 5,
+     "r": 0,
+     "q": 1,
+     "b": 15
     }
    ],
    "m": {
-    "v": 3874,
+    "v": 3894,
     "l": 44,
     "rt": 5,
     "r": 0,
@@ -1928,7 +1946,7 @@
    "text": "El Sant Andreu cau eliminat, però de la millor manera possible. \nSi Alexis hagués marcat aquella última queia l’estadi, sembla un futbolista de primera. No és ni mig normal.",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:21:06.204Z",
@@ -1956,7 +1974,7 @@
    "text": "Fa goig veure com tant Sant Andreu com ahir l’Europa no s’amaguen en absolut contra equips de Primera divisió. La personalitat dels jugadors i la massa social no és normal.\n\nEn general, s’estan fent molt bé les coses en el futbol català aquests últims anys.",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:21:06.204Z",
@@ -2404,7 +2422,7 @@
    "text": "RT @uesantandreu: 🚩 𝐄𝐍𝐓𝐑𝐀𝐃𝐄𝐒 𝐄𝐗𝐇𝐀𝐔𝐑𝐈𝐃𝐄𝐒\n\n🏆 Tot venut pel Sant Andreu - València de Copa del Rei.\n\n🏟️ Tornarem a ser 6.531 al Narcís Sala! https://t.co/O3eD9pzDFF",
    "tipus": "repost",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:21:06.204Z",
@@ -3440,7 +3458,7 @@
    "text": "RT @joanrusinol: Cantona, nou soci del Sant Andreu. Laporta fent costat a Alves i al seu “patiment”. La cara i la creu del món del futbol",
    "tipus": "repost",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:21:06.204Z",
@@ -4700,7 +4718,7 @@
    "text": "RT @uesantandreu: 📲 \"Hola, soc X. Em podràs aconseguir una invitació o una entrada pel Sant Andreu - València?\"\n\nNO.",
    "tipus": "repost",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:21:06.204Z",
@@ -4896,7 +4914,7 @@
    "text": "És la nostra segona casa.\n#ElLleidaEsQuedaACasa https://t.co/iENSZfPsfz",
    "tipus": "original",
    "media": "imatge",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -4924,7 +4942,7 @@
    "text": "#ElLleidaEsQuedaACasa https://t.co/TrMVEC8GzU",
    "tipus": "original",
    "media": "imatge",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5036,7 +5054,7 @@
    "text": "A falta de 4 dies pel partit vs l’Olot, el @LleidaCF no ha publicat res.\nLa gent que estima a aquest club vol estar informada i almenys vol saber si juguem a casa o no.\nL’any passat teníem unes xarxes socials top, però aquest any sembla que estiguin abandonades.",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5092,7 +5110,7 @@
    "text": "Hem passat d'estar plantejant la temporada que ve a creure en un possible ascens.\nNo ho tractis d’entendre, així és la vida de l’aficionat del @LleidaCF .\nENS VEURAN TORNAR",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5120,7 +5138,7 @@
    "text": "#ElLleidaEsQuedaACasa https://t.co/coGN3We7Wu",
    "tipus": "original",
    "media": "imatge",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5344,7 +5362,7 @@
    "text": "VAAAA LLEIDAA ÉS EL MOMENT💙💙!!!!\nA la grada acabarem sense veu, però al camp us heu de deixar la pell.",
    "tipus": "cita",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5372,7 +5390,7 @@
    "text": "CONTRA TOT I CONTRA TOTS\nEl Lleida va ser, és i serà l’equip de Lleida. El club que va estar a primera, que va guanyar al Barça i al Madrid i que va fer fora a moltes persones que volien el pitjor pel nostre Lleida. \n@LleidaCF no estàs sol, tens a uns aficionats que et defensaran",
    "tipus": "cita",
    "media": "text",
-   "lliga": "LaLiga",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5400,7 +5418,7 @@
    "text": "Sabadell. Away.\n\n@LleidaCF 💙💙 https://t.co/3eECgh2rQr",
    "tipus": "original",
    "media": "imatge",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5652,7 +5670,7 @@
    "text": "El @LleidaCF és l’equip amb més empats de la categoria juntament amb Águilas FC, que també porten 12 empats.\nSi el Lleida jugues a LaLiga també seria l’equip amb més empats.\nA Espanya només té més empats:\n-Malaga (14)\n-Barça Atlètic (13)\n-Celta Fortuna (13)",
    "tipus": "original",
    "media": "text",
-   "lliga": "LaLiga",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5736,7 +5754,7 @@
    "text": "TOTHOM A SABADELL‼️‼️💙💙",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -5848,7 +5866,7 @@
    "text": "El @LleidaCF té quasi una FINAL aquest diumenge a les 17:00 al CdE.",
    "tipus": "cita",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -6044,7 +6062,7 @@
    "text": "Marc Garcia ha parlat abans del partit contra el CE Sabadell ⚽️🎙️\n\n[sobre el Sabadell] Equip perillós, molta qualitat, però que no passa per un bon moment. Anirem a aconseguir la victòria. Hem de treballar en equip. Aquests partits et donen un extra.\n\n🧵",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -6408,7 +6426,7 @@
    "text": "ℹ️ Joaquín Rodriguez molt a prop de ser nou jugador del @LleidaCF .\n\n⚽️El mitjapunta de vint-i-cinc anys vindria del Villanovense, on ha jugat 1391 minuts.\nJoaquín ja ha estat a les files de Marc Garcia a l'Alzira.",
    "tipus": "original",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -6548,7 +6566,7 @@
    "text": "#ElLleidaEsQuedaACasa",
    "tipus": "cita",
    "media": "text",
-   "lliga": "Altres",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -7584,7 +7602,7 @@
    "text": "Fa trenta-un anys exacte del partit contra el CD Logroñés, rival directe aquell any a primera.\n\nDesprés d’aquell empat, el Lleida en va encadenar tres més. I es va acabar la ratxa amb la victòria contra el Real Madrid. https://t.co/8ReiyXj6WB",
    "tipus": "original",
    "media": "imatge",
-   "lliga": "LaLiga",
+   "lliga": "Lleida CF",
    "historial": [
     {
      "d": "2027-01-01T11:26:55.213Z",
@@ -7690,5 +7708,5 @@
    }
   }
  },
- "actualitzat": "2027-01-01T11:33:07.729Z"
+ "actualitzat": "2027-01-01T11:36:18.184Z"
 }
