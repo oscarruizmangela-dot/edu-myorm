@@ -3,40 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>edu.myorm.es · Analítica d'un compte d'X</title>
-<meta name="description" content="Espai d'aprenentatge d'Oscar Ruiz: analítica d'un compte d'X (Twitter), pas a pas.">
+<title>@EduRuizzz · Analítica d'X · edu.myorm.es</title>
+<meta name="description" content="Analítica del compte d'X @EduRuizzz: engagement de cada tuit i evolució en el temps.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-  :root{--bg:#fbf8ef;--ink:#1d1d1b;--mut:#6b6b6b;--gold:#c9a227;--card:#fffdf3;--line:#e6d9a8}
+  :root{--bg:#fbf8ef;--ink:#1d1d1b;--mut:#6b6b6b;--gold:#b8901a;--card:#fffdf3;--line:#e6d9a8;--soft:#f3ecd4;
+        --c1:#2f6f8f;--c2:#c9a227;--c3:#a4493d;--c4:#5b8c5a;--c5:#7a5c9e;--c6:#8a8a8a;--c7:#d08a3c}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-  header,main,footer{max-width:960px;margin:0 auto;padding:0 24px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header,main,footer{max-width:1180px;margin:0 auto;padding:0 24px}
   header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;font-size:.95rem}
   header a{color:var(--ink);text-decoration:none;font-weight:600}
-  .tag{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:72px 0 8px}
-  h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:0 0 16px}
-  .lead{font-size:1.2rem;color:var(--mut);max-width:640px;margin:0 0 40px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-  .card b{display:block;font-size:1.05rem;margin-bottom:4px}
-  .card span{color:var(--mut);font-size:.92rem}
-  .card .n{font-size:.75rem;color:var(--gold);font-weight:700;letter-spacing:.1em}
-  footer{color:var(--mut);font-size:.85rem;padding:56px 24px 32px}
+  .tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:40px 0 6px}
+  h1{font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:0 0 8px}
+  h2{font-size:1.35rem;margin:44px 0 6px}
+  .lead{color:var(--mut);max-width:760px;margin:0 0 24px}
+  .nota{color:var(--mut);font-size:.88rem;margin:0 0 14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .kpi b{display:block;font-size:1.9rem;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:.82rem;color:var(--mut)}
+  .up{color:#3d7a3b!important}.down{color:#a4493d!important}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+  .mes{display:block;margin:12px auto 0;font:inherit;font-size:.9rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;cursor:pointer}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .panel h3{margin:0 0 4px;font-size:1rem}
+  .panel p{margin:0 0 10px;color:var(--mut);font-size:.85rem}
+  .cv{position:relative;height:260px}
+  .filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
+  .filtres button,.filtres select,.filtres input{font:inherit;font-size:.88rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+  .filtres input{cursor:text;min-width:200px}
+  .filtres button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .taula{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th{position:sticky;top:0;background:var(--card);cursor:pointer;user-select:none;font-weight:600}
+  th:hover{text-decoration:underline}
+  th.txt,td.txt{text-align:left}
+  td.txt{white-space:normal;min-width:280px;max-width:520px}
+  td.txt a{color:var(--ink);text-decoration:none}
+  td.txt a:hover{text-decoration:underline}
+  th[aria-sort=ascending]::after{content:" ▲"}th[aria-sort=descending]::after{content:" ▼"}
+  .pill{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--soft);margin-right:4px}
+  .er{font-weight:700}
+  .barra{display:inline-block;height:6px;border-radius:3px;background:var(--c2);vertical-align:middle;margin-left:6px}
+  .buit{padding:40px;text-align:center;color:var(--mut)}
+  footer{color:var(--mut);font-size:.85rem;padding:48px 24px 32px}
   footer a{color:var(--mut)}
 </style>
 </head>
 <body>
 <header><a href="https://edu.myorm.es/">edu.myorm.es</a><a href="https://myorm.es/">← myorm.es</a></header>
 <main>
-  <p class="tag">En preparació</p>
-  <h1>Analítica d'un compte d'X</h1>
-  <p class="lead">Un espai per aprendre fent: recollir les dades d'un compte d'X (Twitter), entendre-les i convertir-les en un tauler que s'actualitzi sol.</p>
-  <div class="grid">
-    <div class="card"><span class="n">01</span><b>Les dades</b><span>D'on surten: exportació de l'analítica, API o recollida pròpia.</span></div>
-    <div class="card"><span class="n">02</span><b>Les mètriques</b><span>Impressions, interaccions, seguidors i quins temes funcionen.</span></div>
-    <div class="card"><span class="n">03</span><b>El tauler</b><span>Gràfics que es llegeixen d'un cop d'ull i evolucionen amb el temps.</span></div>
-    <div class="card"><span class="n">04</span><b>Les conclusions</b><span>Què publicar, quan i per què, amb les dades a la mà.</span></div>
+  <p class="tag">Analítica d'X</p>
+  <h1 id="titol">@EduRuizzz</h1>
+  <p class="lead" id="lead">Anàlisi de futbol: LaLiga, Premier League, Serie A i Bundesliga. Aquí es mesura com responen els seguidors a cada tuit i com evoluciona el compte amb el temps.</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Evolució</h2>
+  <p class="nota">Setmana a setmana: quants tuits, quanta gent els veu i quina part hi interactua.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des que va començar el seguiment.</p><div class="cv"><canvas id="gSeg"></canvas></div></div>
+    <div class="panel"><h3>Tuits i engagement per setmana</h3><p>Barres: tuits publicats · línia: engagement mitjà (%).</p><div class="cv"><canvas id="gSetm"></canvas></div></div>
+    <div class="panel"><h3>Visualitzacions per setmana</h3><p>Mitjana i total de visualitzacions dels tuits publicats cada setmana.</p><div class="cv"><canvas id="gVistes"></canvas></div></div>
+    <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv"><canvas id="gHora"></canvas></div></div>
   </div>
+
+  <h2>De què parla i què funciona</h2>
+  <p class="nota">Cada tuit es classifica per lliga segons els equips que esmenta. Engagement = (m'agrada + reposts + respostes + cites + desats) ÷ visualitzacions.</p>
+  <div class="grid2">
+    <div class="panel"><h3>Per lliga</h3><p>Tuits i engagement mitjà de cada tema.</p><div class="cv"><canvas id="gLliga"></canvas></div></div>
+    <div class="panel"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text.</p><div class="cv"><canvas id="gFormat"></canvas></div></div>
+  </div>
+
+  <h2>Cada tuit</h2>
+  <div class="filtres" id="filtres"></div>
+  <div class="taula"><table id="taula"><thead></thead><tbody></tbody></table></div>
+  <button class="mes" id="mes" hidden>Mostra'n més</button>
+  <p class="nota" id="peu"></p>
 </main>
-<footer>Fet per Oscar Ruiz · germà de <a href="https://myorm.es/">myorm.es</a> · allotjat gratis a GitHub Pages</footer>
+<footer>Dades públiques d'X llegides cada dia amb Apify i desades en aquest repositori · tauler fet per Oscar Ruiz · <a href="https://github.com/oscarruizmangela-dot/edu-myorm">codi i dades</a></footer>
+
+<script>
+(function(){
+  var COL = {"LaLiga":"#a4493d","Premier League":"#2f6f8f","Serie A":"#5b8c5a","Bundesliga":"#c9a227","Champions / Europa":"#7a5c9e","Seleccions":"#d08a3c","Altres":"#8a8a8a"};
+  var nf = new Intl.NumberFormat("ca-ES"), pf = new Intl.NumberFormat("ca-ES",{maximumFractionDigits:2,minimumFractionDigits:2});
+  var $ = function(id){return document.getElementById(id)};
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  Chart.defaults.color = "#6b6b6b";
+  Chart.defaults.plugins.legend.labels.boxWidth = 12;
+
+  function interaccions(m){return m.l+m.rt+m.r+m.q+m.b}
+  function er(m){return m.v>0 ? interaccions(m)/m.v*100 : null}
+  function mitjana(a){a=a.filter(function(x){return x!=null&&isFinite(x)});return a.length? a.reduce(function(s,x){return s+x},0)/a.length : null}
+  function dilluns(d){var x=new Date(d);var dia=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-dia);return x.toISOString().slice(0,10)}
+  function dataCurta(s){var d=new Date(s);return d.toLocaleDateString("ca-ES",{day:"numeric",month:"short",year:"2-digit",timeZone:"Europe/Madrid"})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  Promise.all([fetch("data/tuits.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}),
+               fetch("data/perfil.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})])
+  .then(function(res){ var T=res[0], P=res[1];
+    if(!T||!P){ $("kpis").innerHTML='<div class="buit">Encara no hi ha dades. La primera lectura arriba amb la propera execució diària.</div>'; return; }
+    pinta(Object.values(T.tuits), P, T.actualitzat);
+  }).catch(function(){ $("kpis").innerHTML='<div class="buit">No s\'han pogut carregar les dades.</div>'; });
+
+  var grafics = {};
+  function grafic(id, cfg){ if(grafics[id]) grafics[id].destroy(); grafics[id]=new Chart($(id), cfg); }
+
+  function pinta(tots, P, actualitzat){
+    if(P.nom) $("titol").textContent = P.nom + " · @" + P.compte;
+    var tuits = tots.filter(function(t){return t.tipus!=="repost"}).map(function(t){t.er=er(t.m);t.i=interaccions(t.m);return t});
+    tuits.sort(function(a,b){return a.data<b.data?1:-1});
+
+    // KPIs
+    var L = P.lectures.filter(function(l){return l.seguidors!=null});
+    var seg = L.length? L[L.length-1].seguidors : null, seg0 = L.length? L[0].seguidors : null;
+    var dif = seg!=null&&seg0!=null ? seg-seg0 : null;
+    var vistes = tuits.map(function(t){return t.m.v});
+    var erMitja = mitjana(tuits.map(function(t){return t.er}));
+    var millor = tuits.filter(function(t){return t.m.v>=50}).sort(function(a,b){return b.er-a.er})[0];
+    var des = tuits.length? tuits[tuits.length-1].data : null;
+    var k = [
+      ["Seguidors", seg!=null?nf.format(seg):"–", dif==null?"":(dif>=0?'<span class="up">+'+nf.format(dif)+'</span>':'<span class="down">'+nf.format(dif)+'</span>')+" des del "+dataCurta(L[0].d)],
+      ["Tuits analitzats", nf.format(tuits.length), des? "des del "+dataCurta(des) : ""],
+      ["Visualitzacions mitjanes", nf.format(Math.round(mitjana(vistes)||0)), nf.format(vistes.reduce(function(s,x){return s+x},0))+" en total"],
+      ["Engagement mitjà", erMitja!=null? pf.format(erMitja)+" %" : "–", "de cada 100 que el veuen, quants hi interactuen"],
+      ["Interaccions per tuit", pf.format(mitjana(tuits.map(function(t){return t.i}))||0), "m'agrada, reposts, respostes, cites i desats"],
+      ["Millor tuit", millor? pf.format(millor.er)+" %" : "–", millor? esc(millor.text.slice(0,48))+"…" : ""]
+    ];
+    $("kpis").innerHTML = k.map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join("");
+
+    // Seguidors
+    grafic("gSeg",{type:"line",data:{labels:L.map(function(l){return dataCurta(l.d)}),datasets:[{label:"Seguidors",data:L.map(function(l){return l.seguidors}),borderColor:"#2f6f8f",backgroundColor:"rgba(47,111,143,.12)",fill:true,tension:.25,pointRadius:L.length>40?0:3}]},
+      options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{precision:0}}}}});
+
+    // Setmanes
+    var S = {};
+    tuits.forEach(function(t){var w=dilluns(t.data);(S[w]=S[w]||[]).push(t)});
+    var setm = Object.keys(S).sort();
+    var etq = setm.map(function(w){return dataCurta(w)});
+    grafic("gSetm",{data:{labels:etq,datasets:[
+      {type:"bar",label:"Tuits",data:setm.map(function(w){return S[w].length}),backgroundColor:"rgba(201,162,39,.55)",yAxisID:"y"},
+      {type:"line",label:"Engagement %",data:setm.map(function(w){return mitjana(S[w].map(function(t){return t.er}))}),borderColor:"#a4493d",backgroundColor:"#a4493d",tension:.25,yAxisID:"y1"}]},
+      options:{maintainAspectRatio:false,scales:{y:{position:"left",ticks:{precision:0},title:{display:true,text:"tuits"}},y1:{position:"right",grid:{drawOnChartArea:false},title:{display:true,text:"%"}}}}});
+    grafic("gVistes",{data:{labels:etq,datasets:[
+      {type:"bar",label:"Total",data:setm.map(function(w){return S[w].reduce(function(s,t){return s+t.m.v},0)}),backgroundColor:"rgba(47,111,143,.35)",yAxisID:"y"},
+      {type:"line",label:"Mitjana per tuit",data:setm.map(function(w){return Math.round(mitjana(S[w].map(function(t){return t.m.v})))}),borderColor:"#2f6f8f",backgroundColor:"#2f6f8f",tension:.25,yAxisID:"y1"}]},
+      options:{maintainAspectRatio:false,scales:{y:{position:"left"},y1:{position:"right",grid:{drawOnChartArea:false}}}}});
+
+    // Hora
+    var H = []; for(var h=0;h<24;h++)H.push([]);
+    tuits.forEach(function(t){var hh=Number(new Date(t.data).toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Madrid"}))%24;H[hh].push(t)});
+    grafic("gHora",{type:"bar",data:{labels:H.map(function(_,i){return i+"h"}),datasets:[{label:"Engagement %",data:H.map(function(a){return mitjana(a.map(function(t){return t.er}))}),backgroundColor:H.map(function(a){return a.length?"rgba(164,73,61,.65)":"rgba(0,0,0,.05)"})}]},
+      options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:function(c){return H[c.dataIndex].length+" tuits"}}}}}});
+
+    // Lliga
+    var G = {}; tuits.forEach(function(t){(G[t.lliga]=G[t.lliga]||[]).push(t)});
+    var ll = Object.keys(G).sort(function(a,b){return G[b].length-G[a].length});
+    grafic("gLliga",{data:{labels:ll,datasets:[
+      {type:"bar",label:"Tuits",data:ll.map(function(x){return G[x].length}),backgroundColor:ll.map(function(x){return COL[x]||"#8a8a8a"}),yAxisID:"y"},
+      {type:"line",label:"Engagement %",data:ll.map(function(x){return mitjana(G[x].map(function(t){return t.er}))}),borderColor:"#1d1d1b",backgroundColor:"#1d1d1b",showLine:false,pointRadius:6,yAxisID:"y1"}]},
+      options:{maintainAspectRatio:false,scales:{y:{position:"left",ticks:{precision:0}},y1:{position:"right",grid:{drawOnChartArea:false}}}}});
+
+    // Format
+    var F = {}; tuits.forEach(function(t){var k=t.tipus+" · "+t.media;(F[k]=F[k]||[]).push(t)});
+    var fk = Object.keys(F).sort(function(a,b){return F[b].length-F[a].length});
+    grafic("gFormat",{type:"bar",data:{labels:fk,datasets:[
+      {label:"Engagement %",data:fk.map(function(x){return mitjana(F[x].map(function(t){return t.er}))}),backgroundColor:"rgba(91,140,90,.7)"},
+      {label:"Visualitzacions mitjanes ÷ 100",data:fk.map(function(x){return (mitjana(F[x].map(function(t){return t.m.v}))||0)/100}),backgroundColor:"rgba(47,111,143,.45)"}]},
+      options:{maintainAspectRatio:false,indexAxis:"y",plugins:{tooltip:{callbacks:{afterLabel:function(c){return F[fk[c.dataIndex]].length+" tuits"}}}}}});
+
+    taula(tuits);
+    $("peu").textContent = "Última lectura: "+new Date(actualitzat).toLocaleString("ca-ES",{timeZone:"Europe/Madrid"})+". Les mètriques de cada tuit s'actualitzen mentre surt entre els 40 més recents; després queden fixades amb l'última lectura. Els reposts no compten.";
+  }
+
+  function taula(tuits){
+    var filtre = {lliga:"Totes", q:""}, ordre = {k:"data", asc:false}, limit = 25;
+    $("mes").addEventListener("click",function(){limit+=25;dibuixa()});
+    var cols = [
+      ["data","Data",function(t){return dataCurta(t.data)}],
+      ["text","Tuit",function(t){return '<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(t.text.length>180?t.text.slice(0,180)+"…":t.text)+'</a><br><span class="pill" style="background:'+(COL[t.lliga]||"#8a8a8a")+'22">'+esc(t.lliga)+'</span><span class="pill">'+t.tipus+'</span><span class="pill">'+t.media+'</span>'}],
+      ["v","Vistes",function(t){return nf.format(t.m.v)}],
+      ["l","M'agrada",function(t){return nf.format(t.m.l)}],
+      ["rt","Reposts",function(t){return nf.format(t.m.rt)}],
+      ["r","Respostes",function(t){return nf.format(t.m.r)}],
+      ["q","Cites",function(t){return nf.format(t.m.q)}],
+      ["b","Desats",function(t){return nf.format(t.m.b)}],
+      ["er","Engagement",function(t){return t.er==null?"–":'<span class="er">'+pf.format(t.er)+' %</span><span class="barra" style="width:'+Math.min(60,t.er*6)+'px"></span>'}]
+    ];
+    var val = function(t,k){return k==="data"?t.data:k==="text"?t.text.toLowerCase():k==="er"?(t.er==null?-1:t.er):t.m[k]};
+    var ll = ["Totes"].concat(Object.keys(COL).filter(function(x){return tuits.some(function(t){return t.lliga===x})}));
+    $("filtres").innerHTML = ll.map(function(x){return '<button data-l="'+esc(x)+'"'+(x==="Totes"?' class="on"':'')+'>'+esc(x)+'</button>'}).join("")+'<input type="search" placeholder="Cerca al text…" id="cerca">';
+    $("filtres").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;filtre.lliga=b.getAttribute("data-l");limit=25;[].forEach.call($("filtres").querySelectorAll("button"),function(x){x.classList.toggle("on",x===b)});dibuixa()});
+    $("cerca").addEventListener("input",function(e){filtre.q=e.target.value.toLowerCase();limit=25;dibuixa()});
+    var thead = $("taula").tHead;
+    thead.innerHTML = "<tr>"+cols.map(function(c){return '<th data-k="'+c[0]+'" class="'+(c[0]==="text"||c[0]==="data"?"txt":"")+'">'+c[1]+'</th>'}).join("")+"</tr>";
+    thead.addEventListener("click",function(e){var th=e.target.closest("th");if(!th)return;var k=th.getAttribute("data-k");ordre.asc = ordre.k===k ? !ordre.asc : (k==="text");ordre.k=k;dibuixa()});
+    function dibuixa(){
+      var f = tuits.filter(function(t){return (filtre.lliga==="Totes"||t.lliga===filtre.lliga)&&(!filtre.q||t.text.toLowerCase().indexOf(filtre.q)>=0)});
+      f.sort(function(a,b){var x=val(a,ordre.k),y=val(b,ordre.k);var c=x<y?-1:x>y?1:0;return ordre.asc?c:-c});
+      [].forEach.call(thead.rows[0].cells,function(th){th.removeAttribute("aria-sort");if(th.getAttribute("data-k")===ordre.k)th.setAttribute("aria-sort",ordre.asc?"ascending":"descending")});
+      var total=f.length; f=f.slice(0,limit); $("mes").hidden = total<=limit; $("mes").textContent="Mostra'n més ("+(total-limit)+" més)";
+      $("taula").tBodies[0].innerHTML = f.map(function(t){return "<tr>"+cols.map(function(c){return '<td class="'+(c[0]==="text"||c[0]==="data"?"txt":"")+'">'+c[2](t)+"</td>"}).join("")+"</tr>"}).join("") || '<tr><td colspan="9" class="buit">Cap tuit amb aquest filtre.</td></tr>';
+    }
+    dibuixa();
+  }
+})();
+</script>
 </body>
 </html>
