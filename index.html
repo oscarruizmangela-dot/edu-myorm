@@ -83,11 +83,11 @@
   <div class="kpis" id="kpis"></div>
 
   <h2 id="evolucio">Evolució</h2>
-  <p class="nota">Setmana a setmana: quants tuits, quanta gent els veu i quina part hi interactua.</p>
+  <p class="nota">Al llarg del temps: quants tuits, quanta gent els veu i quina part hi interactua.</p>
   <div class="grid2">
-    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des que va començar el seguiment.</p><div class="cv"><canvas id="gSeg"></canvas></div></div>
-    <div class="panel"><h3>Tuits i engagement per setmana</h3><p>Barres: tuits publicats · línia: engagement mitjà (%).</p><div class="cv"><canvas id="gSetm"></canvas></div></div>
-    <div class="panel"><h3>Visualitzacions per setmana</h3><p>Mitjana i total de visualitzacions dels tuits publicats cada setmana.</p><div class="cv"><canvas id="gVistes"></canvas></div></div>
+    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des de l'1 de gener de 2027: la corba creix amb els dies.</p><div class="cv"><canvas id="gSeg"></canvas></div></div>
+    <div class="panel"><h3>Tuits i engagement per <span class="unitat">setmana</span></h3><p>Barres: tuits publicats · línia: engagement mitjà (%).</p><div class="cv"><canvas id="gSetm"></canvas></div></div>
+    <div class="panel"><h3>Visualitzacions per <span class="unitat">setmana</span></h3><p>Mitjana i total de visualitzacions dels tuits publicats en cada període.</p><div class="cv"><canvas id="gVistes"></canvas></div></div>
     <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv"><canvas id="gHora"></canvas></div></div>
   </div>
 
@@ -167,17 +167,23 @@
       options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{precision:0}}}}});
 
     // Setmanes
+    // Per setmanes si les dades abasten menys de 6 mesos; si no, per mesos
+    var dies = tuits.length ? (new Date(tuits[0].data)-new Date(tuits[tuits.length-1].data))/864e5 : 0;
+    var perMes = dies > 180;
     var S = {};
-    tuits.forEach(function(t){var w=dilluns(t.data);(S[w]=S[w]||[]).push(t)});
+    tuits.forEach(function(t){var w=perMes? t.data.slice(0,7) : dilluns(t.data);(S[w]=S[w]||[]).push(t)});
     var setm = Object.keys(S).sort();
-    var etq = setm.map(function(w){return dataCurta(w)});
+    if(perMes && setm.length){ var tots=[], y=+setm[0].slice(0,4), m=+setm[0].slice(5,7), fi=setm[setm.length-1];
+      while(true){var k=y+"-"+String(m).padStart(2,"0");tots.push(k);if(k>=fi)break;m++;if(m>12){m=1;y++}} setm=tots; }
+    var etq = setm.map(function(w){return perMes? new Date(w+"-01T12:00:00Z").toLocaleDateString("ca-ES",{month:"short",year:"2-digit"}) : dataCurta(w)});
+    document.querySelectorAll(".unitat").forEach(function(e){e.textContent = perMes? "mes" : "setmana"});
     grafic("gSetm",{data:{labels:etq,datasets:[
-      {type:"bar",label:"Tuits",data:setm.map(function(w){return S[w].length}),backgroundColor:"rgba(29,155,240,.55)",yAxisID:"y"},
-      {type:"line",label:"Engagement %",data:setm.map(function(w){return mitjana(S[w].map(function(t){return t.er}))}),borderColor:"#f91880",backgroundColor:"#f91880",tension:.25,yAxisID:"y1"}]},
+      {type:"bar",label:"Tuits",data:setm.map(function(w){return (S[w]||[]).length}),backgroundColor:"rgba(29,155,240,.55)",yAxisID:"y"},
+      {type:"line",label:"Engagement %",data:setm.map(function(w){return mitjana((S[w]||[]).map(function(t){return t.er}))}),borderColor:"#f91880",backgroundColor:"#f91880",tension:.25,spanGaps:true,yAxisID:"y1"}]},
       options:{maintainAspectRatio:false,scales:{y:{position:"left",ticks:{precision:0},title:{display:true,text:"tuits"}},y1:{position:"right",grid:{drawOnChartArea:false},title:{display:true,text:"%"}}}}});
     grafic("gVistes",{data:{labels:etq,datasets:[
-      {type:"bar",label:"Total",data:setm.map(function(w){return S[w].reduce(function(s,t){return s+t.m.v},0)}),backgroundColor:"rgba(29,155,240,.3)",yAxisID:"y"},
-      {type:"line",label:"Mitjana per tuit",data:setm.map(function(w){return Math.round(mitjana(S[w].map(function(t){return t.m.v})))}),borderColor:"#1d9bf0",backgroundColor:"#1d9bf0",tension:.25,yAxisID:"y1"}]},
+      {type:"bar",label:"Total",data:setm.map(function(w){return (S[w]||[]).reduce(function(s,t){return s+t.m.v},0)}),backgroundColor:"rgba(29,155,240,.3)",yAxisID:"y"},
+      {type:"line",label:"Mitjana per tuit",data:setm.map(function(w){var x=mitjana((S[w]||[]).map(function(t){return t.m.v}));return x==null?null:Math.round(x)}),borderColor:"#1d9bf0",backgroundColor:"#1d9bf0",tension:.25,spanGaps:true,yAxisID:"y1"}]},
       options:{maintainAspectRatio:false,scales:{y:{position:"left"},y1:{position:"right",grid:{drawOnChartArea:false}}}}});
 
     // Hora
