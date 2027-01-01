@@ -1,6 +1,6 @@
 # edu.myorm.es
 
-Espai d'aprenentatge d'Oscar Ruiz, germà de [myorm.es](https://myorm.es). Primer projecte: l'analítica del compte d'X **@EduRuizzz** (futbol: LaLiga, Premier, Serie A i Bundesliga).
+Espai d'aprenentatge d'Oscar Ruiz. Primer projecte: l'analítica del compte d'X **@EduRuizzz** (futbol: LaLiga, Premier, Serie A i Bundesliga).
 
 ## Com funciona
 - **Recollida** (`.github/workflows/dades.yml` + `scripts/recull.mjs`): cada dia GitHub Actions llegeix els 40 tuits més recents amb Apify (`feedminer/x-tweet-scraper`, 0,12 $ per 1.000 tuits ≈ 0,15 $ al mes, dins el crèdit gratuït d'Apify) i els desa a `data/`.
@@ -13,4 +13,4 @@ Espai d'aprenentatge d'Oscar Ruiz, germà de [myorm.es](https://myorm.es). Prime
 1. Secret del repositori `APIFY_TOKEN` (Settings → Secrets and variables → Actions) amb el token d'Apify.
 2. Actions → «Recull les dades d'X» → Run workflow (la primera vegada, `max` = 200 per tenir historial).
 
-El domini apunta aquí amb un CNAME `edu → oscarruizmangela-dot.github.io` al DNS de WordPress.com.
+El domini apunta aquí amb un CNAME `edu → oscarruizmangela-dot.github.io`.
