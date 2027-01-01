@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#000000">
 <script>try{var t=localStorage.getItem("tema");if(t==="clar")document.documentElement.setAttribute("data-tema","clar")}catch(e){}</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <style>
   :root{--bg:#000;--ink:#e7e9ea;--mut:#71767b;--gold:#1d9bf0;--card:#16181c;--line:#2f3336;--soft:#202327;--blau:#1d9bf0;--rosa:#f91880;--verd:#00ba7c;--groc:#ffd400;--vidre:rgba(0,0,0,.75);--hover:rgba(255,255,255,.04);--vora:#536471}
   [data-tema="clar"]{--bg:#fff;--ink:#0f1419;--mut:#536471;--card:#f7f9f9;--line:#eff3f4;--soft:#eff3f4;--vidre:rgba(255,255,255,.85);--hover:rgba(0,0,0,.03);--vora:#cfd9de}
@@ -59,7 +59,13 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .panel h3{margin:0 0 4px;font-size:1rem}
   .panel p{margin:0 0 10px;color:var(--mut);font-size:.85rem}
-  .cv{position:relative;height:260px}
+  .cv{position:relative;height:270px}
+  .cv.alt{height:380px}
+  .panel.ample{grid-column:1/-1}
+  .rang{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0 12px}
+  .rang button{font:inherit;font-size:.85rem;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:4px 12px;cursor:pointer}
+  .rang button.on{background:var(--blau);border-color:var(--blau);color:#fff}
+  .rang span{color:var(--mut);font-size:.85rem;margin-left:6px}
   .filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 14px}
   .filtres button,.filtres select,.filtres input{font:inherit;font-size:.88rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer}
   .filtres input{background:var(--soft);border-color:var(--soft)}
@@ -106,19 +112,20 @@
   <div class="kpis" id="kpis"></div>
 
   <h2 id="evolucio">Evolució</h2>
-  <p class="nota">Al llarg del temps: quants tuits, quanta gent els veu i quina part hi interactua.</p>
+  <p class="nota">Arrossega la barra de sota el primer gràfic, fes zoom amb la roda (o amb dos dits) o tria un període. Els tres gràfics es mouen junts.</p>
+  <div class="rang" id="rang"><button data-d="30">1M</button><button data-d="91">3M</button><button data-d="182">6M</button><button data-d="365">1A</button><button data-d="0" class="on">Tot</button><span id="rangTxt"></span></div>
   <div class="grid2">
-    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des de l'1 de gener de 2027: la corba creix amb els dies.</p><div class="cv"><canvas id="gSeg"></canvas></div></div>
-    <div class="panel"><h3>Tuits i engagement per <span class="unitat">setmana</span></h3><p>Barres: tuits publicats · línia: engagement mitjà (%).</p><div class="cv"><canvas id="gSetm"></canvas></div></div>
-    <div class="panel"><h3>Visualitzacions per <span class="unitat">setmana</span></h3><p>Mitjana i total de visualitzacions dels tuits publicats en cada període.</p><div class="cv"><canvas id="gVistes"></canvas></div></div>
-    <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv"><canvas id="gHora"></canvas></div></div>
+    <div class="panel ample"><h3>Cada tuit en el temps</h3><p>Cada punt és un tuit: alçada = engagement, mida = visualitzacions, color = tema. La línia és la mitjana mòbil dels últims 10 tuits. Clica un punt per obrir-lo a X.</p><div class="cv alt" id="gTemps"></div></div>
+    <div class="panel"><h3>Visualitzacions i tuits per setmana</h3><p>Barres: visualitzacions de la setmana · línia: tuits publicats.</p><div class="cv" id="gVistes"></div></div>
+    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des de l'1 de gener de 2027.</p><div class="cv" id="gSeg"></div></div>
   </div>
 
   <h2 id="temes">De què parla i què funciona</h2>
-  <p class="nota">Cada tuit es classifica per lliga segons els equips que esmenta. Engagement = (m'agrada + reposts + respostes + cites + desats) ÷ visualitzacions.</p>
+  <p class="nota">Cada tuit es classifica per tema segons els equips que esmenta. Engagement = (m'agrada + reposts + respostes + cites + desats) ÷ visualitzacions. Aquests gràfics segueixen el període triat a dalt.</p>
   <div class="grid2">
-    <div class="panel"><h3>Per lliga</h3><p>Tuits i engagement mitjà de cada tema.</p><div class="cv"><canvas id="gLliga"></canvas></div></div>
-    <div class="panel"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text.</p><div class="cv"><canvas id="gFormat"></canvas></div></div>
+    <div class="panel"><h3>Per tema</h3><p>Barres: engagement mitjà · etiqueta: nombre de tuits.</p><div class="cv" id="gLliga"></div></div>
+    <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv" id="gHora"></div></div>
+    <div class="panel ample"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text.</p><div class="cv" id="gFormat"></div></div>
   </div>
 
   <h2 id="tuits">Cada tuit</h2>
@@ -140,9 +147,9 @@
   var COL = {"Lleida CF":"#1d9bf0","LaLiga":"#f91880","Premier League":"#7856ff","Serie A":"#00ba7c","Bundesliga":"#ffd400","Champions / Europa":"#ff7a00","Seleccions":"#00a3a3","Altres":"#71767b"};
   var nf = new Intl.NumberFormat("ca-ES"), pf = new Intl.NumberFormat("ca-ES",{maximumFractionDigits:2,minimumFractionDigits:2});
   var $ = function(id){return document.getElementById(id)};
-  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
   var WORKER = "https://edu-myorm.oruizm.workers.dev";
-  function colorsTema(){var c=getComputedStyle(document.documentElement);Chart.defaults.color=c.getPropertyValue("--mut").trim();Chart.defaults.borderColor=c.getPropertyValue("--line").trim();
+  var TC = {};
+  function colorsTema(){var c=getComputedStyle(document.documentElement);["--mut","--line","--ink","--bg","--card","--soft"].forEach(function(k){TC[k]=c.getPropertyValue(k).trim()});
     document.querySelector('meta[name="theme-color"]').setAttribute("content",c.getPropertyValue("--bg").trim());
     $("tema").textContent = document.documentElement.getAttribute("data-tema")==="clar" ? "🌙" : "☀️"}
   colorsTema();
@@ -178,7 +185,6 @@
       })();
     }).catch(function(){b.disabled=false;avis("⚠️ No s'ha pogut connectar amb el servei",5000)});
   }
-  Chart.defaults.plugins.legend.labels.boxWidth = 12;
 
   function interaccions(m){return m.l+m.rt+m.r+m.q+m.b}
   function er(m){return m.v>0 ? interaccions(m)/m.v*100 : null}
@@ -198,7 +204,15 @@
   var seccions = ["resum","evolucio","temes","tuits"];
   window.addEventListener("scroll",function(){var act="resum";seccions.forEach(function(id){var e=$(id);if(e&&e.getBoundingClientRect().top<120)act=id});[].forEach.call(document.querySelectorAll(".pestanyes a"),function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+act)})},{passive:true});
   var grafics = {};
-  function grafic(id, cfg){ if(grafics[id]) grafics[id].destroy(); grafics[id]=new Chart($(id), cfg); }
+  function grafic(id, opt){ if(grafics[id]) grafics[id].dispose(); var g=echarts.init($(id),null,{renderer:"canvas"}); g.setOption(opt); grafics[id]=g; return g; }
+  window.addEventListener("resize",function(){Object.keys(grafics).forEach(function(k){grafics[k].resize()})});
+  var MES = ["gen","febr","març","abr","maig","juny","jul","ag","set","oct","nov","des"];
+  function dCurta(t,ambAny){var d=new Date(t);return d.getDate()+" "+MES[d.getMonth()]+(ambAny?" "+String(d.getFullYear()).slice(2):"")}
+  var XMIN=null, XMAX=null;
+  function eixTemps(n){return {type:"time",min:XMIN,max:XMAX,splitNumber:n||8,axisLine:{lineStyle:{color:TC["--line"]}},axisLabel:{color:TC["--mut"],hideOverlap:true,
+    formatter:function(v){var d=new Date(v);return (d.getDate()===1? (d.getMonth()===0? String(d.getFullYear()) : MES[d.getMonth()]+" "+String(d.getFullYear()).slice(2)) : dCurta(v))}},splitLine:{show:false}}}
+  function eixValor(nom,extra){var o={type:"value",name:nom,nameTextStyle:{color:TC["--mut"],fontSize:11},axisLabel:{color:TC["--mut"]},splitLine:{lineStyle:{color:TC["--line"]}}};for(var k in extra)o[k]=extra[k];return o}
+  function tip(){return {backgroundColor:TC["--card"],borderColor:TC["--line"],textStyle:{color:TC["--ink"],fontSize:12},extraCssText:"max-width:320px;white-space:normal;border-radius:10px"}}
 
   function pinta(tots, P, actualitzat){
     if(P.nom) $("titol").textContent = P.nom;
@@ -228,52 +242,84 @@
     $("kpis").innerHTML = k.map(function(x){return '<div class="kpi"><small>'+x[0]+'</small><b>'+x[1]+'</b><span>'+x[2]+'</span></div>'}).join("");
 
     redibuixa = function(){
-    // Seguidors
-    grafic("gSeg",{type:"line",data:{labels:L.map(function(l){return dataCurta(l.d)}),datasets:[{label:"Seguidors",data:L.map(function(l){return l.seguidors}),borderColor:"#1d9bf0",backgroundColor:"rgba(29,155,240,.15)",fill:true,tension:.25,pointRadius:L.length>40?0:3}]},
-      options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{ticks:{precision:0}}}}});
+    var rang = {ini:null, fi:null};
+    var t0 = tuits.length? Date.parse(tuits[tuits.length-1].data) : Date.now(), t1 = Date.now();
+    if(L.length) t0 = Math.min(t0, Date.parse(L[0].d));
+    XMIN = t0 - 7*864e5; XMAX = t1 + 3*864e5;   // els tres gràfics comparteixen el mateix eix: el zoom coincideix
+    var serieTemes = Object.keys(COL).filter(function(x){return tuits.some(function(t){return t.lliga===x})});
+    var ordenats = tuits.slice().sort(function(a,b){return a.data<b.data?-1:1});
+    // mitjana mòbil dels últims 10 tuits
+    var mm = ordenats.map(function(t,i){var f=ordenats.slice(Math.max(0,i-9),i+1);return [Date.parse(t.data), +(mitjana(f.map(function(x){return x.er}))||0).toFixed(2)]});
+    var maxV = Math.max.apply(null, tuits.map(function(t){return t.m.v}).concat([1]));
+    var zoomComu = [{type:"inside",xAxisIndex:0,filterMode:"none"}];
+    var gT = grafic("gTemps",{
+      grid:{left:46,right:18,top:36,bottom:70},
+      legend:{top:0,textStyle:{color:TC["--mut"]},itemWidth:10,itemHeight:10,data:serieTemes.concat(["Mitjana (10 tuits)"])},
+      tooltip:Object.assign(tip(),{trigger:"item",formatter:function(p){if(!p.data||!p.data.t)return p.seriesName+"<br>"+dCurta(p.value[0],true)+": "+pf.format(p.value[1])+" %";var t=p.data.t;
+        return "<b>"+dCurta(t.data,true)+"</b> · "+esc(t.lliga)+"<br>"+esc(Array.from(t.text).slice(0,140).join(""))+(Array.from(t.text).length>140?"…":"")+"<br><br>👁 "+nf.format(t.m.v)+" · ❤️ "+nf.format(t.m.l)+" · 🔁 "+nf.format(t.m.rt)+" · 💬 "+nf.format(t.m.r)+" · 🔖 "+nf.format(t.m.b)+"<br><b>Engagement "+pf.format(t.er)+" %</b>"}}),
+      xAxis:eixTemps(),
+      yAxis:eixValor("engagement %",{min:0}),
+      dataZoom:[{type:"inside",filterMode:"none"},{type:"slider",height:26,bottom:12,filterMode:"none",borderColor:TC["--line"],fillerColor:"rgba(29,155,240,.18)",handleStyle:{color:"#1d9bf0",borderColor:"#1d9bf0"},moveHandleStyle:{color:"#1d9bf0"},textStyle:{color:TC["--mut"]},labelFormatter:function(v){return dCurta(v,true)},dataBackground:{lineStyle:{color:TC["--mut"]},areaStyle:{color:TC["--soft"]}}}],
+      series:serieTemes.map(function(l){return {name:l,type:"scatter",itemStyle:{color:COL[l],opacity:.85},emphasis:{scale:1.4},
+          data:tuits.filter(function(t){return t.lliga===l}).map(function(t){return {value:[Date.parse(t.data),+t.er.toFixed(2)],t:t,symbolSize:6+22*Math.sqrt(t.m.v/maxV)}})}})
+        .concat([{name:"Mitjana (10 tuits)",type:"line",showSymbol:false,smooth:true,data:mm,lineStyle:{color:TC["--ink"],width:2,opacity:.7},itemStyle:{color:TC["--ink"]},z:1}])
+    });
+    gT.on("click",function(p){if(p.data&&p.data.t)window.open(p.data.t.url,"_blank","noopener")});
 
-    // Setmanes
-    // Per setmanes si les dades abasten menys de 6 mesos; si no, per mesos
-    var dies = tuits.length ? (new Date(tuits[0].data)-new Date(tuits[tuits.length-1].data))/864e5 : 0;
-    var perMes = dies > 180;
-    var S = {};
-    tuits.forEach(function(t){var w=perMes? t.data.slice(0,7) : dilluns(t.data);(S[w]=S[w]||[]).push(t)});
-    var setm = Object.keys(S).sort();
-    if(perMes && setm.length){ var tots=[], y=+setm[0].slice(0,4), m=+setm[0].slice(5,7), fi=setm[setm.length-1];
-      while(true){var k=y+"-"+String(m).padStart(2,"0");tots.push(k);if(k>=fi)break;m++;if(m>12){m=1;y++}} setm=tots; }
-    var etq = setm.map(function(w){return perMes? new Date(w+"-01T12:00:00Z").toLocaleDateString("ca-ES",{month:"short",year:"2-digit"}) : dataCurta(w)});
-    document.querySelectorAll(".unitat").forEach(function(e){e.textContent = perMes? "mes" : "setmana"});
-    grafic("gSetm",{data:{labels:etq,datasets:[
-      {type:"bar",label:"Tuits",data:setm.map(function(w){return (S[w]||[]).length}),backgroundColor:"rgba(29,155,240,.55)",yAxisID:"y"},
-      {type:"line",label:"Engagement %",data:setm.map(function(w){return mitjana((S[w]||[]).map(function(t){return t.er}))}),borderColor:"#f91880",backgroundColor:"#f91880",tension:.25,spanGaps:true,yAxisID:"y1"}]},
-      options:{maintainAspectRatio:false,scales:{y:{position:"left",ticks:{precision:0},title:{display:true,text:"tuits"}},y1:{position:"right",grid:{drawOnChartArea:false},title:{display:true,text:"%"}}}}});
-    grafic("gVistes",{data:{labels:etq,datasets:[
-      {type:"bar",label:"Total",data:setm.map(function(w){return (S[w]||[]).reduce(function(s,t){return s+t.m.v},0)}),backgroundColor:"rgba(29,155,240,.3)",yAxisID:"y"},
-      {type:"line",label:"Mitjana per tuit",data:setm.map(function(w){var x=mitjana((S[w]||[]).map(function(t){return t.m.v}));return x==null?null:Math.round(x)}),borderColor:"#1d9bf0",backgroundColor:"#1d9bf0",tension:.25,spanGaps:true,yAxisID:"y1"}]},
-      options:{maintainAspectRatio:false,scales:{y:{position:"left"},y1:{position:"right",grid:{drawOnChartArea:false}}}}});
+    // setmanes (dilluns) amb vistes i tuits
+    var S = {}; ordenats.forEach(function(t){var w=dilluns(t.data);S[w]=S[w]||{n:0,v:0};S[w].n++;S[w].v+=t.m.v});
+    // totes les setmanes, també les que no tenen tuits (compten com a zero)
+    var setm = []; if(ordenats.length){ var w=Date.parse(dilluns(ordenats[0].data)+"T00:00:00Z"), wf=Date.parse(dilluns(new Date().toISOString())+"T00:00:00Z");
+      for(; w<=wf; w+=7*864e5){ var k=new Date(w).toISOString().slice(0,10); setm.push(k); if(!S[k]) S[k]={n:0,v:0}; } }
+    var gV = grafic("gVistes",{
+      grid:{left:52,right:40,top:30,bottom:28},
+      legend:{top:0,textStyle:{color:TC["--mut"]},itemWidth:10,itemHeight:10},
+      tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var d=ps[0].value[0];var x=S[new Date(d).toISOString().slice(0,10)]||{n:0,v:0};return "Setmana del "+dCurta(d,true)+"<br>👁 "+nf.format(x.v)+" visualitzacions<br>✍️ "+x.n+" tuits"}}),
+      xAxis:eixTemps(5), yAxis:[eixValor("vistes",{}),eixValor("tuits",{splitLine:{show:false},minInterval:1})],
+      dataZoom:zoomComu,
+      series:[{name:"Visualitzacions",type:"bar",barMaxWidth:16,itemStyle:{color:"rgba(29,155,240,.6)",borderRadius:[3,3,0,0]},data:setm.map(function(w){return [Date.parse(w+"T00:00:00Z"),S[w].v]})},
+              {name:"Tuits",type:"line",yAxisIndex:1,showSymbol:false,smooth:.3,lineStyle:{color:"#f91880",width:1.5},itemStyle:{color:"#f91880"},data:setm.map(function(w){return [Date.parse(w+"T00:00:00Z"),S[w].n]})}]
+    });
+    var gS = grafic("gSeg",{
+      grid:{left:52,right:18,top:20,bottom:28},
+      tooltip:Object.assign(tip(),{trigger:"axis",formatter:function(ps){return dCurta(ps[0].value[0],true)+"<br><b>"+nf.format(ps[0].value[1])+"</b> seguidors"}}),
+      xAxis:eixTemps(5), yAxis:eixValor("",{scale:true,minInterval:1}),
+      dataZoom:zoomComu,
+      series:[{type:"line",smooth:true,symbolSize:6,data:L.map(function(l){return [Date.parse(l.d),l.seguidors]}),lineStyle:{color:"#1d9bf0",width:2},itemStyle:{color:"#1d9bf0"},areaStyle:{color:"rgba(29,155,240,.15)"}}]
+    });
+    echarts.connect([gT,gV,gS]);
 
-    // Hora
-    var H = []; for(var h=0;h<24;h++)H.push([]);
-    tuits.forEach(function(t){var hh=Number(new Date(t.data).toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Madrid"}))%24;H[hh].push(t)});
-    grafic("gHora",{type:"bar",data:{labels:H.map(function(_,i){return i+"h"}),datasets:[{label:"Engagement %",data:H.map(function(a){return mitjana(a.map(function(t){return t.er}))}),backgroundColor:H.map(function(a){return a.length?"rgba(249,24,128,.7)":"rgba(255,255,255,.06)"})}]},
-      options:{maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:function(c){return H[c.dataIndex].length+" tuits"}}}}}});
-
-    // Lliga
-    var G = {}; tuits.forEach(function(t){(G[t.lliga]=G[t.lliga]||[]).push(t)});
-    var ll = Object.keys(G).sort(function(a,b){return G[b].length-G[a].length});
-    grafic("gLliga",{data:{labels:ll,datasets:[
-      {type:"bar",label:"Tuits",data:ll.map(function(x){return G[x].length}),backgroundColor:ll.map(function(x){return COL[x]||"#8a8a8a"}),yAxisID:"y"},
-      {type:"line",label:"Engagement %",data:ll.map(function(x){return mitjana(G[x].map(function(t){return t.er}))}),borderColor:"#e7e9ea",backgroundColor:"#e7e9ea",showLine:false,pointRadius:6,yAxisID:"y1"}]},
-      options:{maintainAspectRatio:false,scales:{y:{position:"left",ticks:{precision:0}},y1:{position:"right",grid:{drawOnChartArea:false}}}}});
-
-    // Format
-    var F = {}; tuits.forEach(function(t){var k=t.tipus+" · "+t.media;(F[k]=F[k]||[]).push(t)});
-    var fk = Object.keys(F).sort(function(a,b){return F[b].length-F[a].length});
-    grafic("gFormat",{type:"bar",data:{labels:fk,datasets:[
-      {label:"Engagement %",data:fk.map(function(x){return mitjana(F[x].map(function(t){return t.er}))}),backgroundColor:"rgba(0,186,124,.75)"},
-      {label:"Visualitzacions mitjanes ÷ 100",data:fk.map(function(x){return (mitjana(F[x].map(function(t){return t.m.v}))||0)/100}),backgroundColor:"rgba(29,155,240,.45)"}]},
-      options:{maintainAspectRatio:false,indexAxis:"y",plugins:{tooltip:{callbacks:{afterLabel:function(c){return F[fk[c.dataIndex]].length+" tuits"}}}}}});
-
+    // gràfics de temes, hora i format: segueixen el període triat
+    function resums(){
+      var ini = rang.ini||-Infinity, fi = rang.fi||Infinity;
+      var sel = tuits.filter(function(t){var x=Date.parse(t.data);return x>=ini&&x<=fi});
+      $("rangTxt").textContent = sel.length+" tuits"+(rang.ini? " · "+dCurta(rang.ini,true)+" – "+dCurta(Math.min(rang.fi,Date.now()),true) : "");
+      var G={}; sel.forEach(function(t){(G[t.lliga]=G[t.lliga]||[]).push(t)});
+      var ll=Object.keys(G).sort(function(a,b){return mitjana(G[a].map(function(t){return t.er}))-mitjana(G[b].map(function(t){return t.er}))});
+      grafic("gLliga",{grid:{left:120,right:60,top:10,bottom:24},tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=ps[0].name;return "<b>"+esc(k)+"</b><br>"+G[k].length+" tuits · "+pf.format(ps[0].value)+" %<br>👁 "+nf.format(Math.round(mitjana(G[k].map(function(t){return t.m.v}))))+" de mitjana"}}),
+        xAxis:eixValor("",{}), yAxis:{type:"category",data:ll,axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
+        series:[{type:"bar",barMaxWidth:22,data:ll.map(function(k){return {value:+mitjana(G[k].map(function(t){return t.er})).toFixed(2),itemStyle:{color:COL[k]||"#71767b",borderRadius:[0,4,4,0]}}}),
+          label:{show:true,position:"right",color:TC["--mut"],formatter:function(p){return pf.format(p.value)+" % · "+G[p.name].length}}}]});
+      var H=[];for(var h=0;h<24;h++)H.push([]);
+      sel.forEach(function(t){var hh=Number(new Date(t.data).toLocaleString("en-GB",{hour:"2-digit",hour12:false,timeZone:"Europe/Madrid"}))%24;H[hh].push(t)});
+      grafic("gHora",{grid:{left:40,right:12,top:14,bottom:28},tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var a=H[ps[0].dataIndex];return ps[0].name+" · "+a.length+" tuits"+(a.length?"<br>"+pf.format(ps[0].value)+" %":"")}}),
+        xAxis:{type:"category",data:H.map(function(_,i){return i+"h"}),axisLabel:{color:TC["--mut"],interval:2},axisLine:{lineStyle:{color:TC["--line"]}}}, yAxis:eixValor("",{}),
+        series:[{type:"bar",data:H.map(function(a){return a.length? +mitjana(a.map(function(t){return t.er})).toFixed(2) : 0}),itemStyle:{color:"rgba(249,24,128,.75)",borderRadius:[3,3,0,0]}}]});
+      var F={}; sel.forEach(function(t){var k=t.tipus+" · "+t.media;(F[k]=F[k]||[]).push(t)});
+      var fk=Object.keys(F).sort(function(a,b){return F[b].length-F[a].length});
+      grafic("gFormat",{grid:{left:120,right:60,top:30,bottom:24},legend:{top:0,textStyle:{color:TC["--mut"]},itemWidth:10,itemHeight:10},
+        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=ps[0].name;return "<b>"+esc(k)+"</b> · "+F[k].length+" tuits<br>Engagement "+pf.format(ps[0].value)+" %<br>👁 "+nf.format(ps[1].value)+" de mitjana"}}),
+        xAxis:[eixValor("engagement %",{}),eixValor("vistes",{splitLine:{show:false}})], yAxis:{type:"category",data:fk,axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
+        series:[{name:"Engagement %",type:"bar",barMaxWidth:12,itemStyle:{color:"#00ba7c",borderRadius:[0,3,3,0]},data:fk.map(function(k){return +mitjana(F[k].map(function(t){return t.er})).toFixed(2)})},
+                {name:"Visualitzacions mitjanes",type:"bar",xAxisIndex:1,barMaxWidth:12,itemStyle:{color:"rgba(29,155,240,.55)",borderRadius:[0,3,3,0]},data:fk.map(function(k){return Math.round(mitjana(F[k].map(function(t){return t.m.v})))})}]});
+    }
+    gT.on("datazoom",function(){var o=gT.getOption().dataZoom[0];rang.ini=o.startValue;rang.fi=o.endValue;
+      if(o.start<=0.01&&o.end>=99.99){rang.ini=null;rang.fi=null}
+      [].forEach.call(document.querySelectorAll("#rang button"),function(b){b.classList.remove("on")});clearTimeout(resums.t);resums.t=setTimeout(resums,150)});
+    [].forEach.call(document.querySelectorAll("#rang button"),function(b){b.onclick=function(){var d=+b.getAttribute("data-d");
+      if(d) gT.dispatchAction({type:"dataZoom",startValue:t1-d*864e5,endValue:t1}); else gT.dispatchAction({type:"dataZoom",start:0,end:100});
+      setTimeout(function(){[].forEach.call(document.querySelectorAll("#rang button"),function(x){x.classList.toggle("on",x===b)})},0)}});
+    resums();
     };
     redibuixa();
     taula(tuits);
