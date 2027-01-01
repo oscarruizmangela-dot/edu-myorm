@@ -1,0 +1,40 @@
+name: Recull les dades d'X
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # cada dia a les 7:17 (hivern) a Espanya
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Quants tuits recents llegir"
+        default: "40"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dades
+  cancel-in-progress: false
+
+jobs:
+  recull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Llegeix els tuits amb Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          HANDLE: EduRuizzz
+          MAX_ITEMS: ${{ github.event.inputs.max || '40' }}
+        run: node scripts/recull.mjs
+      - name: Desa les dades
+        run: |
+          git config user.name "edu-bot"
+          git config user.email "edu-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Dades $(date -u +%Y-%m-%d)"
+          git push
