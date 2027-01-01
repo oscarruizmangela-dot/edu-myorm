@@ -14,3 +14,8 @@ Espai d'aprenentatge d'Oscar Ruiz. Primer projecte: l'analítica del compte d'X 
 2. Actions → «Recull les dades d'X» → Run workflow (la primera vegada, `max` = 200 per tenir historial).
 
 El domini apunta aquí amb un CNAME `edu → oscarruizmangela-dot.github.io`.
+
+## Botó «Actualitza» (protegit amb contrasenya)
+El tauler té un botó que engega la lectura a l'instant. La contrasenya la comprova un Worker de Cloudflare (`worker/`, gratuït), que és l'únic que té el token de GitHub per engegar el workflow; la pàgina no el veu mai. També evita lectures repetides: cap mentre n'hi ha una en marxa ni si l'última és de fa menys de 10 minuts.
+- Secrets del Worker: `GH_TOKEN` (token fine-grained de GitHub només per a aquest repositori, permís «Actions: Read and write») i `EDU_PASSWORD`.
+- Es publica i configura amb «Configura botó edu.command» (Escriptori del Mac).
