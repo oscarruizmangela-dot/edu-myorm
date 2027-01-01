@@ -108,7 +108,7 @@
 
 <script>
 (function(){
-  var COL = {"LaLiga":"#f91880","Premier League":"#1d9bf0","Serie A":"#00ba7c","Bundesliga":"#ffd400","Champions / Europa":"#7856ff","Seleccions":"#ff7a00","Altres":"#71767b"};
+  var COL = {"Lleida CF":"#1d9bf0","LaLiga":"#f91880","Premier League":"#7856ff","Serie A":"#00ba7c","Bundesliga":"#ffd400","Champions / Europa":"#ff7a00","Seleccions":"#e7e9ea","Altres":"#71767b"};
   var nf = new Intl.NumberFormat("ca-ES"), pf = new Intl.NumberFormat("ca-ES",{maximumFractionDigits:2,minimumFractionDigits:2});
   var $ = function(id){return document.getElementById(id)};
   Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
@@ -141,7 +141,7 @@
     var U = P.lectures[P.lectures.length-1]||{};
     $("meta").innerHTML = (P.creat? '<span>📅 Se va unir el '+new Date(P.creat).toLocaleDateString("ca-ES",{month:"long",year:"numeric"})+'</span>' : '')+
       (U.seguits!=null? '<span><b>'+nf.format(U.seguits)+'</b> Seguint</span>' : '')+(U.seguidors!=null? '<span><b>'+nf.format(U.seguidors)+'</b> Seguidors</span>' : '')+(U.tuits!=null? '<span><b>'+nf.format(U.tuits)+'</b> posts</span>' : '');
-    var tuits = tots.filter(function(t){return t.tipus!=="repost"}).map(function(t){t.er=er(t.m);t.i=interaccions(t.m);return t});
+    var tuits = tots.filter(function(t){return t.tipus!=="repost" && t.m.v>0}).map(function(t){t.er=er(t.m);t.i=interaccions(t.m);return t});
     tuits.sort(function(a,b){return a.data<b.data?1:-1});
 
     // KPIs
@@ -203,7 +203,7 @@
       options:{maintainAspectRatio:false,indexAxis:"y",plugins:{tooltip:{callbacks:{afterLabel:function(c){return F[fk[c.dataIndex]].length+" tuits"}}}}}});
 
     taula(tuits);
-    $("peu").textContent = "Última lectura: "+new Date(actualitzat).toLocaleString("ca-ES",{timeZone:"Europe/Madrid"})+". Les mètriques de cada tuit s'actualitzen mentre surt entre els 40 més recents; després queden fixades amb l'última lectura. Els reposts no compten.";
+    $("peu").textContent = "Última lectura: "+new Date(actualitzat).toLocaleString("ca-ES",{timeZone:"Europe/Madrid"})+". Les mètriques de cada tuit s'actualitzen mentre surt entre els 40 més recents; després queden fixades amb l'última lectura. Els reposts i els tuits dels quals X no dona visualitzacions no compten.";
   }
 
   function taula(tuits){

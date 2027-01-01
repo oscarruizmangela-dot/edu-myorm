@@ -3,7 +3,7 @@
 Espai d'aprenentatge d'Oscar Ruiz. Primer projecte: l'analítica del compte d'X **@EduRuizzz** (futbol: LaLiga, Premier, Serie A i Bundesliga).
 
 ## Com funciona
-- **Recollida** (`.github/workflows/dades.yml` + `scripts/recull.mjs`): cada dia GitHub Actions llegeix els 40 tuits més recents amb Apify (`feedminer/x-tweet-scraper`, 0,12 $ per 1.000 tuits ≈ 0,15 $ al mes, dins el crèdit gratuït d'Apify) i els desa a `data/`.
+- **Recollida** (`.github/workflows/dades.yml` + `scripts/recull.mjs`): cada dia GitHub Actions llegeix els 40 tuits més recents amb Apify (`hyperbach/x-tweet-scraper`, que dona les visualitzacions: 0,13 $ per 1.000 tuits + 0,002 $ per execució ≈ 0,22 $ al mes, dins el crèdit gratuït d'Apify) i els desa a `data/`.
   - `data/tuits.json`: cada tuit amb lliga, format, mètriques de l'última lectura i l'historial de lectures.
   - `data/perfil.json`: seguidors, seguits i nombre de tuits a cada lectura.
 - **Classificació** (`scripts/temes.mjs`): lliga segons els equips que esmenta el tuit (o el tuit citat). Sense IA, gratis.
