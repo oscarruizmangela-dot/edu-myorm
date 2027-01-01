@@ -47,7 +47,7 @@ for (const x of items) {
     text,
     tipus: x.isRetweet ? "repost" : x.isReply ? "resposta" : x.isQuote || x.quoteId ? "cita" : "original",
     media: tipusMedia(x),
-    lliga: classifica(`${text} ${x.quote?.text || x.quote?.fullText || ""}`),
+    cita: x.quote?.text || x.quote?.fullText || "",
     historial: [],
   };
   if (!prev) nous++;
@@ -57,6 +57,8 @@ for (const x of items) {
   if (!ult || JSON.stringify([ult.v, ult.l, ult.rt, ult.r, ult.q, ult.b]) !== JSON.stringify([m.v, m.l, m.rt, m.r, m.q, m.b])) base.historial.push({ d: ara, ...m });
   tuits.tuits[x.id] = base;
 }
+// Reclassifica tots els tuits (si les paraules de temes.mjs canvien, s'apliquen a tot l'historial)
+for (const t of Object.values(tuits.tuits)) t.lliga = classifica(`${t.text} ${t.cita || ""}`);
 tuits.actualitzat = ara;
 
 const a = items[0].author || {};
