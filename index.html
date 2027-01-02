@@ -387,8 +387,8 @@
     var SG={}; (P.estimacio||[]).forEach(function(e){SG[e.mes]={n:e.nous,real:false}});
     Object.keys(ult).sort().forEach(function(m,i,arr){SG[m]={n:ult[m]-(i?ult[arr[i-1]]:L[0].seguidors),real:true}});
     var mt=function(m){return Date.parse(m+"-15T00:00:00Z")};
-    var gl=MOB?44:60, grids=[{left:gl,right:14,top:24,height:"34%"},{left:gl,right:14,top:"50%",height:"22%"},{left:gl,right:14,top:"78%",height:"7%"}];
-    var xs=[0,1,2].map(function(i){var e=eixTemps(6);e.gridIndex=i;if(i<2)e.axisLabel=Object.assign({},e.axisLabel,{show:false});return e});
+    var gl=MOB?44:60, grids=[{left:gl,right:14,top:24,height:"34%"},{left:gl,right:14,top:"50%",height:"20%"},{left:gl,right:14,top:"76%",height:"7%"}];
+    var xs=[0,1,2].map(function(i){var e=eixTemps(6);e.gridIndex=i;if(i<2)e.axisLabel=Object.assign({},e.axisLabel,{show:false});else e.axisLabel=Object.assign({},e.axisLabel,{margin:22});return e});
     var ys=[["vistes"],["tuits"],["seguidors"]].map(function(n,i){var e=eixValor(n[0],{minInterval:1,splitNumber:i==2?1:3});e.gridIndex=i;if(i==2){e.axisLabel=Object.assign({},e.axisLabel,{show:false});e.nameTextStyle={color:TC["--mut"],fontSize:10};e.splitLine={show:false}}if(MOB&&i<2)e.axisLabel=Object.assign({},e.axisLabel,{formatter:function(v){return v>=1000?Math.round(v/1000)+"k":v}});return e});
     var gT = grafic("gTemps",{grid:grids,xAxis:xs,yAxis:ys,
       tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow",link:[{xAxisIndex:"all"}]},formatter:function(ps){var m=new Date(ps[0].value[0]).toISOString().slice(0,7),a=MM[m]||[],sg=SG[m];
@@ -396,7 +396,7 @@
       dataZoom:[{type:"inside",xAxisIndex:[0,1,2],filterMode:"none"},{type:"slider",xAxisIndex:[0,1,2],height:24,bottom:8,filterMode:"none",borderColor:TC["--line"],fillerColor:"rgba(29,155,240,.18)",handleStyle:{color:"#1d9bf0",borderColor:"#1d9bf0"},moveHandleStyle:{color:"#1d9bf0"},textStyle:{color:TC["--mut"]},labelFormatter:function(v){return dCurta(v,true)},showDataShadow:false}],
       series:[{type:"bar",xAxisIndex:0,yAxisIndex:0,barMaxWidth:18,itemStyle:{color:"rgba(29,155,240,.75)",borderRadius:[3,3,0,0]},data:mesos.map(function(m){return [mt(m),suma(MM[m]||[],function(t){return t.m.v})]})},
               {type:"bar",xAxisIndex:1,yAxisIndex:1,barMaxWidth:18,itemStyle:{color:"rgba(249,24,128,.75)",borderRadius:[3,3,0,0]},data:mesos.map(function(m){return [mt(m),(MM[m]||[]).length]})},
-              {type:"bar",xAxisIndex:2,yAxisIndex:2,barMaxWidth:18,data:mesos.map(function(m){var s=SG[m];return {value:[mt(m),s?s.n:0],itemStyle:{borderRadius:[2,2,0,0],color:s&&s.n<0?"rgba(244,33,46,.5)":(s&&s.real?"rgba(0,186,124,.7)":"rgba(113,118,123,.45)")}}})}]
+              {type:"bar",xAxisIndex:2,yAxisIndex:2,barMaxWidth:18,labelLayout:{hideOverlap:true},label:{show:true,position:"bottom",distance:4,color:TC["--mut"],fontSize:MOB?9:10,formatter:function(p){var k=+p.data.m.slice(5,7)-1;return MOB&&k%3?"":"GFMAMJJASOND"[k]}},data:mesos.map(function(m){var s=SG[m];return {m:m,value:[mt(m),s?s.n:0],itemStyle:{borderRadius:[2,2,0,0],color:s&&s.n<0?"rgba(244,33,46,.5)":(s&&s.real?"rgba(0,186,124,.7)":"rgba(113,118,123,.45)")}}})}]
     });
     var gS = grafic("gSeg",{
       grid:{left:MOB?40:52,right:MOB?10:18,top:MOB?40:24,bottom:28},
