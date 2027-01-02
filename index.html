@@ -382,7 +382,7 @@
     var rang = {ini:null, fi:null};
     var t0 = tuits.length? tuits[tuits.length-1].ts : ARA, t1 = ARA;
     if(L.length) t0 = Math.min(t0, Date.parse(L[0].d));
-    if(EST.length) t0 = Math.min(t0, EST[0][0]);
+    // l'eix comença amb el primer tuit analitzat: el període de l'estimació anterior queda fora
     XMIN = t0 - 15*864e5; XMAX = t1 + 15*864e5;
 
     // ---------- activitat i creixement mensual (3 gràfics apilats, mateix eix de temps) ----------
