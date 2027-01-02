@@ -1,0 +1,37 @@
+name: Altes i baixes de seguidors
+
+on:
+  schedule:
+    - cron: "47 6 * * 1"   # cada dilluns a les 7:47 (hivern) a Espanya
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dades
+  cancel-in-progress: false
+
+jobs:
+  seguidors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Llegeix la llista de seguidors amb Apify
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          HANDLE: EduRuizzz
+        run: node scripts/seguidors.mjs
+      - name: Desa les dades
+        run: |
+          git config user.name "edu-bot"
+          git config user.email "edu-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Seguidors $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
