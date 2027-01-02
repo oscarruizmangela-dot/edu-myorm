@@ -6555,10 +6555,19 @@
      "r": 1,
      "q": 1,
      "b": 3
+    },
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 10668,
+     "l": 21,
+     "rt": 10,
+     "r": 1,
+     "q": 1,
+     "b": 3
     }
    ],
    "m": {
-    "v": 10667,
+    "v": 10668,
     "l": 21,
     "rt": 10,
     "r": 1,
@@ -8969,11 +8978,20 @@
      "r": 0,
      "q": 0,
      "b": 1
+    },
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 720,
+     "l": 14,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 1
     }
    ],
    "m": {
-    "v": 674,
-    "l": 13,
+    "v": 720,
+    "l": 14,
     "rt": 0,
     "r": 0,
     "q": 0,
@@ -9007,15 +9025,24 @@
      "r": 0,
      "q": 0,
      "b": 1
+    },
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 535,
+     "l": 35,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 2
     }
    ],
    "m": {
-    "v": 507,
-    "l": 32,
+    "v": 535,
+    "l": 35,
     "rt": 0,
     "r": 0,
     "q": 0,
-    "b": 1
+    "b": 2
    },
    "lliga": "Premier League"
   },
@@ -9045,10 +9072,19 @@
      "r": 0,
      "q": 0,
      "b": 0
+    },
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 388,
+     "l": 5,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 0
     }
    ],
    "m": {
-    "v": 377,
+    "v": 388,
     "l": 5,
     "rt": 0,
     "r": 0,
@@ -24765,7 +24801,65 @@
     "b": 0
    },
    "lliga": "Altres"
+  },
+  "2139346238638362783": {
+   "id": "2139346238638362783",
+   "url": "https://x.com/EduRuizzz/status/2139346238638362783",
+   "data": "2027-01-02T13:01:05.000Z",
+   "text": "Aqui se ve a la perfección como el Brighton es atrevido en ataque. Pascal Gross casi de delantero, genera que uno de los centrales tenga que saltar y el otro hacer una doble vigilancia. Así genera dudas.\n\nDalot, otra vez, sale señalado por dejar de estar atento a sus espaldas. https://t.co/jH1WErZ1p7",
+   "tipus": "cita",
+   "media": "imatge",
+   "cita": "Wow. Hurzeler llega con cinco efectivos dentro del área obligando al United a emparejar al hombre dentro del área, cosa muy arriesgada. Así es como llega el gol de De Cuyper. \n\nDespués Chema Andrés hace lo suyo… vaya talento generacional.",
+   "historial": [
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 226,
+     "l": 4,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 2
+    }
+   ],
+   "m": {
+    "v": 226,
+    "l": 4,
+    "rt": 0,
+    "r": 0,
+    "q": 0,
+    "b": 2
+   },
+   "lliga": "Premier League"
+  },
+  "2139341808937111619": {
+   "id": "2139341808937111619",
+   "url": "https://x.com/EduRuizzz/status/2139341808937111619",
+   "data": "2027-01-02T12:43:28.000Z",
+   "text": "Wow. Hurzeler llega con cinco efectivos dentro del área obligando al United a emparejar al hombre dentro del área, cosa muy arriesgada. Así es como llega el gol de De Cuyper. \n\nDespués Chema Andrés hace lo suyo… vaya talento generacional.",
+   "tipus": "original",
+   "media": "text",
+   "cita": "",
+   "historial": [
+    {
+     "d": "2027-01-02T13:50:52.140Z",
+     "v": 412,
+     "l": 6,
+     "rt": 0,
+     "r": 0,
+     "q": 1,
+     "b": 2
+    }
+   ],
+   "m": {
+    "v": 412,
+    "l": 6,
+    "rt": 0,
+    "r": 0,
+    "q": 1,
+    "b": 2
+   },
+   "lliga": "Premier League"
   }
  },
- "actualitzat": "2027-01-02T13:02:56.248Z"
+ "actualitzat": "2027-01-02T13:50:52.140Z"
 }
