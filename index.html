@@ -59,6 +59,9 @@
   .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
   .panel h3{margin:0 0 4px;font-size:1rem}
   .panel p{margin:0 0 10px;color:var(--mut);font-size:.85rem}
+  .dades{margin-bottom:28px}.dades p{color:var(--ink);font-size:.92rem;line-height:1.5}.dades ul{margin:6px 0 12px 18px;padding:0;font-size:.92rem;line-height:1.55}
+  .barra{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:10px 0 6px;background:var(--line)}.barra i{display:block;height:100%}
+  .llegenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--mut);margin-bottom:12px}.llegenda span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
   .cv{position:relative;height:270px}
   .cv.alt{height:380px}
   .panel.ample{grid-column:1/-1}
@@ -105,7 +108,7 @@
     <p class="bio" id="bio">Anàlisi de futbol: LaLiga, Premier League, Serie A i Bundesliga.</p>
     <div class="meta" id="meta"></div>
   </div>
-  <nav class="pestanyes"><a href="#resum" class="on">Resum</a><a href="#evolucio">Evolució</a><a href="#temes">Temes</a><a href="#tuits">Tuits</a><a href="infografia/">Projecte</a></nav>
+  <nav class="pestanyes"><a href="#resum" class="on">Resum</a><a href="#evolucio">Evolució</a><a href="#temes">Temes</a><a href="#tuits">Tuits</a><a href="#dades">Dades</a><a href="infografia/">Projecte</a></nav>
 </section>
 <main>
   <p class="lead" id="resum">Com responen els seguidors a cada tuit i com evoluciona el compte amb el temps.</p>
@@ -134,6 +137,9 @@
   <div class="taula"><table id="taula"><thead></thead><tbody></tbody></table></div>
   <button class="mes" id="mes" hidden>Mostra'n més</button>
   <p class="nota" id="peu"></p>
+
+  <h2 id="dades">D'on surten les dades</h2>
+  <div class="panel ample dades" id="cobertura"></div>
 </main>
 <dialog id="dlg"><form method="dialog" id="fdlg">
   <h3>Actualitzar les dades</h3>
@@ -223,6 +229,25 @@
       (U.seguits!=null? '<span><b>'+nf.format(U.seguits)+'</b> Seguint</span>' : '')+(U.seguidors!=null? '<span><b>'+nf.format(U.seguidors)+'</b> Seguidors</span>' : '')+(U.tuits!=null? '<span><b>'+nf.format(U.tuits)+'</b> posts</span>' : '');
     var tuits = tots.filter(function(t){return t.tipus!=="repost" && t.m.v>0}).map(function(t){t.er=er(t.m);t.i=interaccions(t.m);return t});
     tuits.sort(function(a,b){return a.data<b.data?1:-1});
+
+    // cobertura: quina part de les publicacions del compte tenim i per què
+    (function(){
+      var tot=U.tuits||0, c={original:0,cita:0,resposta:0,repost:0}; tots.forEach(function(t){c[t.tipus]=(c[t.tipus]||0)+1});
+      var propis=c.original+c.cita+c.resposta, amb=tuits.length, resta=Math.max(0,tot-propis-c.repost);
+      var anys={}; tots.forEach(function(t){if(t.tipus!=="repost"){var y=t.data.slice(0,4);anys[y]=(anys[y]||0)+1}});
+      var pc=function(n){return tot? (100*n/tot).toFixed(1).replace(".",",")+" %" : ""};
+      var seg=[[amb,"#1d9bf0","Analitzats (amb visualitzacions)"],[propis-amb,"#8ecdf8","Propis sense visualitzacions"],[c.repost,"#f91880","Reposts recollits"],[resta,"#cfd9de","Encara no recollits (sobretot reposts)"]];
+      $("cobertura").innerHTML=
+        '<p>El perfil d\'X diu que l\'Edu té <b>'+nf.format(tot)+' publicacions</b>. Aquest número ho compta tot: els seus tuits, les respostes a altres comptes i els <b>reposts</b> (tuits d\'altres que ell comparteix). Aquí n\'analitzem <b>'+nf.format(amb)+'</b> ('+pc(amb)+').</p>'+
+        '<div class="barra">'+seg.map(function(x){return '<i style="width:'+(tot?100*x[0]/tot:0)+'%;background:'+x[1]+'" title="'+x[2]+': '+nf.format(x[0])+'"></i>'}).join("")+'</div>'+
+        '<div class="llegenda">'+seg.map(function(x){return '<span style="--c:'+x[1]+'">'+x[2]+': <b>'+nf.format(x[0])+'</b></span>'}).join("")+'</div>'+
+        '<p><b>Per què no els 3.000:</b></p><ul>'+
+        '<li><b>Els reposts no s\'analitzen.</b> Els m\'agrada i les visualitzacions d\'un repost són del tuit original, no de l\'Edu, i barrejar-los falsejaria l\'engagement. Són la part més gran de la resta.</li>'+
+        '<li><b>Tuits propis recollits: '+nf.format(propis)+'</b> ('+nf.format(c.original)+' originals, '+nf.format(c.cita)+' cites i '+nf.format(c.resposta)+' respostes). Per anys: '+Object.keys(anys).sort().map(function(y){return y+': '+anys[y]}).join(" · ")+'.</li>'+
+        '<li><b>Sense visualitzacions: '+nf.format(propis-amb)+'.</b> Són sobretot tuits antics; X no en dona la xifra i per això no entren als càlculs.</li>'+
+        '<li><b>Encara en falten.</b> L\'historial s\'ha recollit amb la cerca d\'X quinzena a quinzena; X no retorna tots els tuits (aproximadament 3 de cada 4) i la part anterior a l\'octubre del 2024 encara no està completa. L\'arxiu de dades d\'X, quan arribi, omplirà els buits.</li>'+
+        '</ul><p><b>Com s\'actualitza:</b> cada dia a les 7:17 es llegeixen automàticament els 40 tuits més recents (amb les visualitzacions del moment) i el nombre de seguidors. El botó «↻ Actualitza» ho fa a demanda. Les visualitzacions dels tuits antics són les del 2 de gener de 2027.</p>';
+    })();
 
     // KPIs
     var L = P.lectures.filter(function(l){return l.seguidors!=null});
