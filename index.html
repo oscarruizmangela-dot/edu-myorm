@@ -66,6 +66,10 @@
   .cv.alt{height:380px}
   .cv.molt{height:440px}.cv.baix{height:170px}.cv.baix2{height:220px}
   .ordre{display:none}
+  #altes{margin-top:18px}
+  .mov{width:100%;font-size:.86rem;margin:4px 0 12px}.mov th,.mov td{padding:6px 8px;text-align:right;position:static;cursor:default}.mov th:first-child,.mov td:first-child{text-align:left}.mov th:hover{text-decoration:none}
+  .noms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.noms a{font-size:.8rem;padding:2px 9px;border-radius:999px;text-decoration:none;color:var(--ink);background:var(--soft)}.noms a.in{box-shadow:inset 3px 0 0 var(--verd)}.noms a.out{box-shadow:inset 3px 0 0 var(--rosa);color:var(--mut)}
+  .noms b{width:100%;font-size:.8rem;color:var(--mut);font-weight:600}
   @media (max-width:640px){
     main,footer{padding:0 14px}
     .cap{padding:0 14px}.dades{padding:8px 14px 0}
@@ -182,6 +186,7 @@
   <h2 id="seguidors">Seguidors</h2>
   <p class="nota">Les lectures diàries van començar l'1 de gener de 2027; el que hi ha abans és una estimació amb marge. Aquest gràfic guanyarà pes a mesura que s'acumulin mesos de dades reals.</p>
   <div class="panel ample"><p id="gSegTxt">Una lectura cada dia des de l'1 de gener de 2027.</p><div class="cv baix2" id="gSeg"></div></div>
+  <div class="panel ample" id="altes"><h3>Altes i baixes</h3><p>Cada dilluns es llegeix la llista pública de seguidors i es compara amb la de la setmana anterior.</p><div id="altesCos"></div></div>
 
   <h2 id="tuits">Cada tuit</h2>
   <div class="filtres" id="filtres"></div>
@@ -575,6 +580,25 @@
     dibuixa();
   }
 })();
+
+  // Altes i baixes de seguidors (data/seguidors.json, lectura setmanal)
+  fetch("data/seguidors.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null}).then(function(S){
+    var el=document.getElementById("altesCos");if(!el)return;
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    var fmtD=function(d){return new Date(d+"T12:00:00").toLocaleDateString("ca",{day:"numeric",month:"short"})};
+    if(!S||!S.llista||!S.llista.length){el.innerHTML='<p class="nota">La primera lectura de la llista es fa el dilluns vinent; a partir de la segona, aquí sortirà qui entra i qui surt cada setmana i el resum de cada mes.</p>';return}
+    var M=S.moviments||[];
+    if(!M.length){el.innerHTML='<p class="nota">Punt de partida: '+S.llista.length+' seguidors llegits el '+fmtD(S.actualitzat)+'. Les primeres altes i baixes sortiran després de la lectura del dilluns vinent.</p>';return}
+    var mesos={};M.forEach(function(m){var k=m.data.slice(0,7);var o=mesos[k]||(mesos[k]={e:0,s:0});o.e+=m.entren.length;o.s+=m.surten.length});
+    var ks=Object.keys(mesos).sort().reverse();
+    var h='<table class="mov"><thead><tr><th>Mes</th><th>Entren</th><th>Surten</th><th>Balanç</th></tr></thead><tbody>'+ks.map(function(k){var o=mesos[k],n=o.e-o.s;return "<tr><td>"+new Date(k+"-15").toLocaleDateString("ca",{month:"long",year:"numeric"})+'</td><td class="up">+'+o.e+'</td><td class="down">−'+o.s+'</td><td class="'+(n>=0?"up":"down")+'">'+(n>=0?"+":"−")+Math.abs(n)+"</td></tr>"}).join("")+"</tbody></table>";
+    M.slice(-4).reverse().forEach(function(m){
+      if(!m.entren.length&&!m.surten.length)return;
+      var nom=function(c){return function(x){return '<a class="'+c+'" href="https://x.com/'+encodeURIComponent(x)+'" target="_blank" rel="noopener">@'+esc(x)+"</a>"}};
+      h+='<div class="noms"><b>Setmana fins al '+fmtD(m.data)+" · +"+m.entren.length+" / −"+m.surten.length+"</b>"+m.entren.map(nom("in")).join("")+m.surten.map(nom("out")).join("")+"</div>";
+    });
+    el.innerHTML=h+'<p class="nota">Verd: comptes que han començat a seguir-lo; vermell: els que l\'han deixat de seguir. Si algú canvia el nom d\'usuari, surt com una baixa i una alta.</p>';
+  });
 </script>
 </body>
 </html>
