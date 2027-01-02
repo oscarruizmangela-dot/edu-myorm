@@ -108,7 +108,7 @@
     <p class="bio" id="bio">Anàlisi de futbol: LaLiga, Premier League, Serie A i Bundesliga.</p>
     <div class="meta" id="meta"></div>
   </div>
-  <nav class="pestanyes"><a href="#resum" class="on">Resum</a><a href="#evolucio">Evolució</a><a href="#temes">Temes</a><a href="#tuits">Tuits</a><a href="#dades">Dades</a><a href="infografia/">Projecte</a></nav>
+  <nav class="pestanyes"><a href="#resum" class="on">Resum</a><a href="#evolucio">Evolució</a><a href="#temes">Temes</a><a href="#converses">Respostes</a><a href="#tuits">Tuits</a><a href="#dades">Dades</a><a href="infografia/">Projecte</a></nav>
 </section>
 <main>
   <p class="lead" id="resum">Com responen els seguidors a cada tuit i com evoluciona el compte amb el temps.</p>
@@ -120,7 +120,7 @@
   <div class="grid2">
     <div class="panel ample"><h3>Cada tuit en el temps</h3><p>Cada punt és un tuit: alçada = engagement, mida = visualitzacions, color = tema. La línia és la mitjana mòbil dels últims 10 tuits. Clica un punt per obrir-lo a X.</p><div class="cv alt" id="gTemps"></div></div>
     <div class="panel"><h3>Visualitzacions i tuits per setmana</h3><p>Barres: visualitzacions de la setmana · línia: tuits publicats.</p><div class="cv" id="gVistes"></div></div>
-    <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des de l'1 de gener de 2027.</p><div class="cv" id="gSeg"></div></div>
+    <div class="panel"><h3>Seguidors</h3><p id="gSegTxt">Una lectura cada dia des de l'1 de gener de 2027.</p><div class="cv" id="gSeg"></div></div>
     <div class="panel ample"><h3>Seguidors guanyats per mes</h3><p id="gSegMesTxt">Diferència entre l'última lectura de cada mes i la del mes anterior. Verd: guanyats · vermell: perduts.</p><div class="cv" id="gSegMes"></div></div>
   </div>
 
@@ -131,6 +131,15 @@
     <div class="panel"><h3>Quan funciona millor</h3><p>Engagement mitjà segons l'hora de publicació (hora d'Espanya).</p><div class="cv" id="gHora"></div></div>
     <div class="panel ample"><h3>Per format</h3><p>Original, cita o resposta · amb vídeo, imatge o només text. Barres: engagement mitjà · etiqueta: visualitzacions mitjanes i nombre de tuits.</p><div class="cv" id="gFormat"></div></div>
   </div>
+
+  <h2 id="converses">Respostes i fils</h2>
+  <p class="nota">Un <b>fil</b> és quan l'Edu respon un tuit seu per continuar-lo; una <b>resposta</b> és un comentari a un tuit d'un altre compte. Aquests gràfics segueixen el període triat a dalt.</p>
+  <div class="kpis" id="kpisConv" style="margin-bottom:16px"></div>
+  <div class="grid2">
+    <div class="panel"><h3>A qui respon</h3><p>Comptes als quals l'Edu ha respost més vegades.</p><div class="cv" id="gResp"></div></div>
+    <div class="panel"><h3>Quin tipus funciona millor</h3><p>Barres: engagement mitjà · etiqueta: visualitzacions mitjanes i nombre de tuits.</p><div class="cv" id="gTipus"></div></div>
+  </div>
+  <p class="nota" id="notaConv"></p>
 
   <h2 id="tuits">Cada tuit</h2>
   <div class="filtres" id="filtres"></div>
@@ -232,8 +241,8 @@
 
     // cobertura: quina part de les publicacions del compte tenim i per què
     (function(){
-      var tot=U.tuits||0, c={original:0,cita:0,resposta:0,repost:0}; tots.forEach(function(t){c[t.tipus]=(c[t.tipus]||0)+1});
-      var propis=c.original+c.cita+c.resposta, amb=tuits.length, resta=Math.max(0,tot-propis-c.repost);
+      var tot=U.tuits||0, c={original:0,cita:0,resposta:0,fil:0,repost:0}; tots.forEach(function(t){c[t.tipus]=(c[t.tipus]||0)+1});
+      var propis=c.original+c.cita+c.resposta+c.fil, amb=tuits.length, resta=Math.max(0,tot-propis-c.repost);
       var anys={}; tots.forEach(function(t){if(t.tipus!=="repost"){var y=t.data.slice(0,4);anys[y]=(anys[y]||0)+1}});
       var pc=function(n){return tot? (100*n/tot).toFixed(1).replace(".",",")+" %" : ""};
       var seg=[[amb,"#1d9bf0","Analitzats (amb visualitzacions)"],[propis-amb,"#8ecdf8","Propis sense visualitzacions"],[c.repost,"#f91880","Reposts recollits"],[resta,"#cfd9de","Encara no recollits (sobretot reposts)"]];
@@ -243,7 +252,7 @@
         '<div class="llegenda">'+seg.map(function(x){return '<span style="--c:'+x[1]+'">'+x[2]+': <b>'+nf.format(x[0])+'</b></span>'}).join("")+'</div>'+
         '<p><b>Per què no els 3.000:</b></p><ul>'+
         '<li><b>Els reposts no s\'analitzen.</b> Els m\'agrada i les visualitzacions d\'un repost són del tuit original, no de l\'Edu, i barrejar-los falsejaria l\'engagement. Són la part més gran de la resta.</li>'+
-        '<li><b>Tuits propis recollits: '+nf.format(propis)+'</b> ('+nf.format(c.original)+' originals, '+nf.format(c.cita)+' cites i '+nf.format(c.resposta)+' respostes). Per anys: '+Object.keys(anys).sort().map(function(y){return y+': '+anys[y]}).join(" · ")+'.</li>'+
+        '<li><b>Tuits propis recollits: '+nf.format(propis)+'</b> ('+nf.format(c.original)+' originals, '+nf.format(c.cita)+' cites, '+nf.format(c.fil)+' tuits de fil i '+nf.format(c.resposta)+' respostes a altres comptes). Per anys: '+Object.keys(anys).sort().map(function(y){return y+': '+anys[y]}).join(" · ")+'.</li>'+
         '<li><b>Sense visualitzacions: '+nf.format(propis-amb)+'.</b> Són sobretot tuits antics; X no en dona la xifra i per això no entren als càlculs.</li>'+
         '<li><b>Encara en falten.</b> L\'historial s\'ha recollit amb la cerca d\'X quinzena a quinzena; X no retorna tots els tuits (aproximadament 3 de cada 4) i la part anterior a l\'octubre del 2024 encara no està completa. L\'arxiu de dades d\'X, quan arribi, omplirà els buits.</li>'+
         '</ul><p><b>Com s\'actualitza:</b> cada dia a les 7:17 es llegeixen automàticament els 40 tuits més recents (amb les visualitzacions del moment) i el nombre de seguidors. El botó «↻ Actualitza» ho fa a demanda. Les visualitzacions dels tuits antics són les del 2 de gener de 2027.</p>';
@@ -269,8 +278,17 @@
 
     redibuixa = function(){
     var rang = {ini:null, fi:null};
+    // corba estimada de seguidors: suma acumulada de l'estimació mensual, ajustada a la primera lectura real
+    var EST=[]; (function(){ var E=(P.estimacio||[]).slice().sort(function(a,b){return a.mes<b.mes?-1:1}); if(!E.length||!L.length) return;
+      var tot=E.reduce(function(s,e){return s+e.nous},0), f=L[0].seguidors/tot, acc=0;
+      EST.push([Date.parse(E[0].mes+"-01T00:00:00Z"),0]);
+      E.forEach(function(e){acc+=e.nous; var y=+e.mes.slice(0,4), m=+e.mes.slice(5,7); EST.push([Date.UTC(y,m,1),Math.round(acc*f)])});
+      EST.push([Date.parse(L[0].d),L[0].seguidors]);
+      $("gSegTxt").textContent="Línia discontínua: evolució estimada des del 2022 (segons l'ordre de la llista de seguidors). Línia contínua: una lectura real cada dia des de l'1 de gener de 2027.";
+    })();
     var t0 = tuits.length? Date.parse(tuits[tuits.length-1].data) : Date.now(), t1 = Date.now();
     if(L.length) t0 = Math.min(t0, Date.parse(L[0].d));
+    if(EST.length) t0 = Math.min(t0, EST[0][0]);
     XMIN = t0 - 7*864e5; XMAX = t1 + 3*864e5;   // els tres gràfics comparteixen el mateix eix: el zoom coincideix
     var serieTemes = Object.keys(COL).filter(function(x){return tuits.some(function(t){return t.lliga===x})});
     var ordenats = tuits.slice().sort(function(a,b){return a.data<b.data?-1:1});
@@ -308,10 +326,12 @@
     });
     var gS = grafic("gSeg",{
       grid:{left:52,right:18,top:20,bottom:28},
-      tooltip:Object.assign(tip(),{trigger:"axis",formatter:function(ps){return dCurta(ps[0].value[0],true)+"<br><b>"+nf.format(ps[0].value[1])+"</b> seguidors"}}),
-      xAxis:eixTemps(5), yAxis:eixValor("",{scale:true,minInterval:1}),
+      tooltip:Object.assign(tip(),{trigger:"axis",formatter:function(ps){var p=ps[ps.length-1];return dCurta(p.value[0],true)+"<br><b>"+nf.format(Math.round(p.value[1]))+"</b> seguidors"+(p.seriesName==="Estimació"?" <i>(estimació)</i>":"")}}),
+      legend:EST.length?{top:0,right:0,textStyle:{color:TC["--mut"]},itemWidth:14,itemHeight:8}:undefined,
+      xAxis:eixTemps(5), yAxis:eixValor("",{min:0,minInterval:1}),
       dataZoom:zoomComu,
-      series:[{type:"line",smooth:true,symbolSize:6,data:L.map(function(l){return [Date.parse(l.d),l.seguidors]}),lineStyle:{color:"#1d9bf0",width:2},itemStyle:{color:"#1d9bf0"},areaStyle:{color:"rgba(29,155,240,.15)"}}]
+      series:[{name:"Estimació",type:"line",step:"end",showSymbol:false,data:EST,lineStyle:{color:"#1d9bf0",width:1.5,type:"dashed"},areaStyle:{color:"rgba(29,155,240,.08)"}},
+              {name:"Lectures reals",type:"line",smooth:true,symbolSize:6,data:L.map(function(l){return [Date.parse(l.d),l.seguidors]}),lineStyle:{color:"#1d9bf0",width:2.5},itemStyle:{color:"#1d9bf0"},areaStyle:{color:"rgba(29,155,240,.18)"}}]
     });
     echarts.connect([gT,gV,gS]);
 
@@ -359,6 +379,27 @@
         xAxis:eixValor("",{axisLabel:{color:TC["--mut"],formatter:function(v){return v+" %"}}}), yAxis:{type:"category",data:fk,axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
         series:[{type:"bar",barMaxWidth:18,itemStyle:{color:"#00ba7c",borderRadius:[0,4,4,0]},data:fk.map(function(k){return fmt(k).er}),
           label:{show:true,position:"right",color:TC["--mut"],formatter:function(p){var x=fmt(p.name);return pf.format(x.er)+" % · 👁 "+nf.format(x.v)+" · "+x.n+(x.n===1?" tuit":" tuits")}}}]});
+
+      // respostes i fils
+      var NOMS={original:"Original",cita:"Cita",fil:"Fil (es respon a si mateix)",resposta:"Resposta a un altre"};
+      var T={}; sel.forEach(function(t){(T[t.tipus]=T[t.tipus]||[]).push(t)});
+      var st=function(a){return a&&a.length?{n:a.length,er:mitjana(a.map(function(t){return t.er})),v:Math.round(mitjana(a.map(function(t){return t.m.v}))),r:mitjana(a.map(function(t){return t.m.r}))}:{n:0,er:0,v:0,r:0}};
+      var so=st((T.original||[]).concat(T.cita||[])), sr=st(T.resposta), sf=st(T.fil);
+      $("kpisConv").innerHTML=[["Respostes a altres",sr],["Tuits de fil",sf],["Originals i cites",so]].map(function(x){var y=x[1];return '<div class="kpi"><small>'+x[0]+'</small><b>'+nf.format(y.n)+'</b><span>'+(y.n? pf.format(y.er)+' % engagement · 👁 '+nf.format(y.v)+' de mitjana' : 'cap en aquest període')+'</span></div>'}).join("");
+      var A={}; (T.resposta||[]).forEach(function(t){if(t.a)(A[t.a]=A[t.a]||[]).push(t)});
+      var ak=Object.keys(A).sort(function(a,b){return A[b].length-A[a].length||st(A[b]).er-st(A[a]).er}).slice(0,10).reverse();
+      grafic("gResp",{grid:{left:140,right:40,top:10,bottom:24},
+        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=ps[0].name,x=st(A[k]);return "<b>@"+esc(k)+"</b><br>"+x.n+(x.n===1?" resposta":" respostes")+" · "+pf.format(x.er)+" % engagement<br>👁 "+nf.format(x.v)+" de mitjana"}}),
+        xAxis:eixValor("",{minInterval:1}), yAxis:{type:"category",data:ak,axisLabel:{color:TC["--ink"],formatter:function(v){return "@"+v}},axisLine:{lineStyle:{color:TC["--line"]}}},
+        series:[{type:"bar",barMaxWidth:16,itemStyle:{color:"#7856ff",borderRadius:[0,4,4,0]},data:ak.map(function(k){return A[k].length}),label:{show:true,position:"right",color:TC["--mut"]}}]});
+      if(!ak.length) grafics.gResp.setOption({graphic:{type:"text",left:"center",top:"middle",style:{text:"Cap resposta en aquest període",fill:TC["--mut"]}}});
+      var tk=["resposta","fil","cita","original"].filter(function(k){return T[k]&&T[k].length});
+      grafic("gTipus",{grid:{left:180,right:150,top:10,bottom:24},
+        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var k=tk[ps[0].dataIndex],x=st(T[k]);return "<b>"+NOMS[k]+"</b> · "+x.n+" tuits<br>Engagement "+pf.format(x.er)+" %<br>👁 "+nf.format(x.v)+" de mitjana<br>💬 "+pf.format(x.r)+" respostes rebudes de mitjana"}}),
+        xAxis:eixValor("",{axisLabel:{color:TC["--mut"],formatter:function(v){return v+" %"}}}), yAxis:{type:"category",data:tk.map(function(k){return NOMS[k]}),axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
+        series:[{type:"bar",barMaxWidth:18,itemStyle:{color:"#7856ff",borderRadius:[0,4,4,0]},data:tk.map(function(k){return +st(T[k]).er.toFixed(2)}),
+          label:{show:true,position:"right",color:TC["--mut"],formatter:function(p){var x=st(T[tk[p.dataIndex]]);return pf.format(x.er)+" % · 👁 "+nf.format(x.v)+" · "+x.n}}}]});
+      $("notaConv").textContent="Compte: la cerca d'X amb què s'ha recollit l'historial retorna poques respostes a altres comptes, i n'hi deu haver moltes més. Es completaran amb una cerca específica de respostes i amb l'arxiu d'X.";
     }
     gT.on("datazoom",function(){var o=gT.getOption().dataZoom[0];rang.ini=o.startValue;rang.fi=o.endValue;
       if(o.start<=0.01&&o.end>=99.99){rang.ini=null;rang.fi=null}
