@@ -45,7 +45,8 @@ for (const x of items) {
     url: x.url || `https://x.com/${HANDLE}/status/${x.id}`,
     data: new Date(x.createdAt).toISOString(),
     text,
-    tipus: x.isRetweet ? "repost" : x.isReply ? "resposta" : x.isQuote || x.quoteId ? "cita" : "original",
+    // fil = resposta a un tuit propi (continuació d'un fil); resposta = a un altre compte
+    tipus: x.isRetweet ? "repost" : x.isReply ? ((x.inReplyToUsername || "").toLowerCase() === HANDLE.toLowerCase() ? "fil" : "resposta") : x.isQuote || x.quoteId ? "cita" : "original",
     media: tipusMedia(x),
     cita: x.quote?.text || x.quote?.fullText || "",
     historial: [],
@@ -53,6 +54,7 @@ for (const x of items) {
   if (!prev) nous++;
   base.m = m;
   base.media = tipusMedia(x);
+  if (x.isReply && x.inReplyToUsername) base.a = x.inReplyToUsername;
   const ult = base.historial[base.historial.length - 1];
   if (!ult || JSON.stringify([ult.v, ult.l, ult.rt, ult.r, ult.q, ult.b]) !== JSON.stringify([m.v, m.l, m.rt, m.r, m.q, m.b])) base.historial.push({ d: ara, ...m });
   tuits.tuits[x.id] = base;
