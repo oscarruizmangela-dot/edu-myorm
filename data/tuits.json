@@ -2734,7 +2734,7 @@
    "url": "https://x.com/EduRuizzz/status/2133244079135965409",
    "data": "2026-12-16T16:53:16.000Z",
    "text": "Dembélé no, Nuno Mendes🙏",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "lliga": "Altres",
    "historial": [
@@ -2764,7 +2764,8 @@
     "r": 0,
     "q": 0,
     "b": 0
-   }
+   },
+   "a": "EduRuizzz"
   },
   "2132926916122628212": {
    "id": "2132926916122628212",
@@ -8386,7 +8387,7 @@
    "url": "https://x.com/EduRuizzz/status/1876612217358954603",
    "data": "2025-01-07T12:49:53.000Z",
    "text": "AC MILÁN 🔴⚫️\n\nEl club más laureado en Europa de Italia no tiene el apodo con más historia detrás: ROSSONERI (rojinegro), haciendo honor a su camiseta principal. Los colores están inspirados en el diablo para dar miedo a los contrincantes. https://t.co/EeDNxupRnC",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "lliga": "Altres",
    "historial": [
@@ -8416,7 +8417,8 @@
     "r": 1,
     "q": 0,
     "b": 0
-   }
+   },
+   "a": "EduRuizzz"
   },
   "1881010108622307542": {
    "id": "1881010108622307542",
@@ -8535,7 +8537,7 @@
    "url": "https://x.com/EduRuizzz/status/1876612207804637660",
    "data": "2025-01-07T12:49:50.000Z",
    "text": "LECCE 🔴🟡\n\nEl club del este de Italia tiene tres apodos:\n- SALENTINI (salentinos), viene de la zona geográfica donde se ubican, Salento.\n- GIALLOROSSI (aurirojos), debido a su vestimenta.\n-LUPI (lobo), es el símbolo del club. https://t.co/KFbgrY3ATT",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "lliga": "Altres",
    "historial": [
@@ -8565,7 +8567,8 @@
     "r": 1,
     "q": 0,
     "b": 0
-   }
+   },
+   "a": "EduRuizzz"
   },
   "1894005829877063728": {
    "id": "1894005829877063728",
@@ -9922,7 +9925,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "Rcd_MallorcaInf"
   },
   "2133690183963042217": {
    "id": "2133690183963042217",
@@ -9951,7 +9955,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "Effmatch"
   },
   "2132106728707895804": {
    "id": "2132106728707895804",
@@ -9980,7 +9985,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "pagagabarb89985"
   },
   "2125685558957445588": {
    "id": "2125685558957445588",
@@ -10966,7 +10972,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "ADaimiel"
   },
   "1880606612899193187": {
    "id": "1880606612899193187",
@@ -10995,7 +11002,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "RGlezPascual00"
   },
   "1880151420101698041": {
    "id": "1880151420101698041",
@@ -11024,7 +11032,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Serie A"
+   "lliga": "Serie A",
+   "a": "Blayasensat"
   },
   "1878900182097781199": {
    "id": "1878900182097781199",
@@ -11053,7 +11062,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "estoesanfield_"
   },
   "1878117069981409367": {
    "id": "1878117069981409367",
@@ -11082,7 +11092,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "angelogomezo"
   },
   "1878075545113469323": {
    "id": "1878075545113469323",
@@ -11111,7 +11122,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "RGlezPascual00"
   },
   "1877755184220144054": {
    "id": "1877755184220144054",
@@ -11140,7 +11152,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Serie A"
+   "lliga": "Serie A",
+   "a": "MandoSanabria_"
   },
   "1877399824653234525": {
    "id": "1877399824653234525",
@@ -11169,14 +11182,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "Juan_Yague_"
   },
   "1876205259946897746": {
    "id": "1876205259946897746",
    "url": "https://x.com/EduRuizzz/status/1876205259946897746",
    "data": "2025-01-06T09:52:46.000Z",
    "text": "El factor Ryan Gravenberch sigue ayudando mucho al Liverpool. Sus controles orientados ya desde un inicio con sus fintas rompen líneas y eso hace peligroso a los reds.\nEl holandés interpretó muy bien los espacios y hizo fluir al Liverpool.\nOtro partidito más del director. https://t.co/Xy1yDgY8i4",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11198,14 +11212,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205270692749695": {
    "id": "1876205270692749695",
    "url": "https://x.com/EduRuizzz/status/1876205270692749695",
    "data": "2025-01-06T09:52:49.000Z",
    "text": "Fue el partido más malo de TAA desde que yo recuerdo. En ataque no estuvo brillante, a pesar que participa en el penalti, y en defensa restó más que sumó. \nEl United estuvo muy listo atacando constantemente por esa banda, y no es casualidad de que llegaran los goles por ahí. https://t.co/lRU1KIEtkJ",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11227,14 +11242,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205275000279291": {
    "id": "1876205275000279291",
    "url": "https://x.com/EduRuizzz/status/1876205275000279291",
    "data": "2025-01-06T09:52:50.000Z",
    "text": "📊 Sus números vs MAN. UNITED\n\n-Duelos ganados= 0\n-Posesiones perdidas= 27\n-Centros completados= 0\n-Regateado= 4\n\nEl problema es que lo hizo muy mal en defensa y a parte en ataque no aportó lo que normalmente aporta.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11256,14 +11272,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205278041120955": {
    "id": "1876205278041120955",
    "url": "https://x.com/EduRuizzz/status/1876205278041120955",
    "data": "2025-01-06T09:52:51.000Z",
    "text": "Empatar en Anfield es muy difícil y más en la situación en la que venía el Man. United.\nLos de Amorim hicieron una cosa que pocas veces han hecho esta temporada: Competir de tu a tu.\nNo se asustaron ante un escenario de esa dimension y así los jugadores pudieron brillar.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11285,14 +11302,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205288468222352": {
    "id": "1876205288468222352",
    "url": "https://x.com/EduRuizzz/status/1876205288468222352",
    "data": "2025-01-06T09:52:53.000Z",
    "text": "Bruno Fernandes estuvo genial, Dalolt muy TOP, pero el que verdaderamente fue el MVP para los red devils fue HARRY MAGUIRE:\nAl inglés no lograron moverle ni pasarle, fue un muro en defensa y corto muchos ataque del Liverpool https://t.co/rQlfDc9xYC",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11314,14 +11332,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205292205281484": {
    "id": "1876205292205281484",
    "url": "https://x.com/EduRuizzz/status/1876205292205281484",
    "data": "2025-01-06T09:52:54.000Z",
    "text": "Hasta aquí mi análisis.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11343,14 +11362,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876205224052011239": {
    "id": "1876205224052011239",
    "url": "https://x.com/EduRuizzz/status/1876205224052011239",
    "data": "2025-01-06T09:52:38.000Z",
    "text": "El choque de hoy entre Liverpool y Manchester United, ha tenido dos capítulos:\nEl primero, ha sido de pausa y tranquilidad, donde el United lo ha pasado más mal pero ha sobrevivido.\nY el segundo ha sido el ida y vuelta de la segunda mitad donde el United hizo más daño. https://t.co/4FKffiLhiy",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11372,14 +11392,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205234286203190": {
    "id": "1876205234286203190",
    "url": "https://x.com/EduRuizzz/status/1876205234286203190",
    "data": "2025-01-06T09:52:40.000Z",
    "text": "Otra vez, Slot volvió a poner a Diaz en la punta de ataque.\nEn una defensa de tres es difícil crear huecos y por eso la decisión del holandés.\nEl colombiano hizo que la zaga red devil dudara todo el tiempo, pero lo que no se esperaba es que estuvieran tan sólidos. https://t.co/xQZ0dwWs3g",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11401,14 +11422,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205238073569327": {
    "id": "1876205238073569327",
    "url": "https://x.com/EduRuizzz/status/1876205238073569327",
    "data": "2025-01-06T09:52:41.000Z",
    "text": "Esa combinación hace que Gakpo pueda jugar en bañada izquierda, donde poco a poco la va tiñendo de naranja. Cody es un jugador importantísimo en el ataque red. Te da gol, asistencias, desborde, inteligencia y trabajo.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11430,14 +11452,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876205247217152056": {
    "id": "1876205247217152056",
    "url": "https://x.com/EduRuizzz/status/1876205247217152056",
    "data": "2025-01-06T09:52:43.000Z",
    "text": "Si este encuentro tiene un MVP, para mí tiene que ser el argentino Mac Allister.\nEl diez supo leer muy bien los espacios para atacarlos o filtrar balones. Y eso se nota en las estadística; participa en los dos goles del Liverpool: Asistiendo y provocando penalti. https://t.co/3SEeAgZenU",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11459,14 +11482,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1876205250966917218": {
    "id": "1876205250966917218",
    "url": "https://x.com/EduRuizzz/status/1876205250966917218",
    "data": "2025-01-06T09:52:44.000Z",
    "text": "📊Sus números vs MAN. UNITED\n\n- Asistencia= 1\n-Pases precisos= 86%\n- Pases claves= 2\n-Regates= 2/2\n-Duelos ganados= 3/6\n-Regateado= 0",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11488,14 +11512,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1829441659936870436": {
    "id": "1829441659936870436",
    "url": "https://x.com/EduRuizzz/status/1829441659936870436",
    "data": "2024-08-30T08:50:55.000Z",
    "text": "MCBURNIE\n\nEl jugador escocés salió victorioso en su batalla contra Militao y Rudiger, casi nada.\nEn la primera parte fue el asistente a Moleiro y en la segunda fue el jugador que le daba la pausa necesaria con sus descargas que iban dirigidas casi siempre al jugador indicado. https://t.co/Db4Q4rFVch",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11517,7 +11542,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1828189642937553313": {
    "id": "1828189642937553313",
@@ -11553,7 +11579,7 @@
    "url": "https://x.com/EduRuizzz/status/1828191880724500951",
    "data": "2024-08-26T22:04:45.000Z",
    "text": "Los gallegos plantean un 3-4-2-1\n-Los centrales dando amplitud en el campo\n-Dos pivotes siempre en la base para ayudar.\n-Carrileros altos para generar dudas y facilitar la salida\n-Medias puntas arrastrando a centrales o laterales para generar espacio\n-Y un punta con movilidad. https://t.co/hFtuJHuuDg",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11575,14 +11601,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1828192419315130640": {
    "id": "1828192419315130640",
    "url": "https://x.com/EduRuizzz/status/1828192419315130640",
    "data": "2024-08-26T22:06:53.000Z",
    "text": "Defensivamente se transforma a un 5-3-2 o depende de la jugada 5-2-3.\nImpiden que el juego pase por dentro. https://t.co/K1Wt0RgQST",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11604,14 +11631,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1828193657339482193": {
    "id": "1828193657339482193",
    "url": "https://x.com/EduRuizzz/status/1828193657339482193",
    "data": "2024-08-26T22:11:48.000Z",
    "text": "Movimientos automatizaos:\nMuchos movimientos para dejar espacio para que lo ocupe otro y así darle soluciones al compañero con balón.\nHay constantemente movimientos como de Futsal para arrastrar tu marca. https://t.co/bHfn1hP3CX",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "vídeo",
    "cita": "",
    "historial": [
@@ -11633,14 +11661,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Serie A"
+   "lliga": "Serie A",
+   "a": "EduRuizzz"
   },
   "1828194351681294564": {
    "id": "1828194351681294564",
    "url": "https://x.com/EduRuizzz/status/1828194351681294564",
    "data": "2024-08-26T22:14:34.000Z",
    "text": "Equipo muy bien trabajado por Claudio Giráldez que nos puede dar muchas sorpresas y más si siguen en esa dinámica (Aún perdiendo hoy).\n@RCCelta",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11662,7 +11691,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1828026262297661757": {
    "id": "1828026262297661757",
@@ -11727,7 +11757,7 @@
    "url": "https://x.com/EduRuizzz/status/1626113066973667328",
    "data": "2023-02-16T06:55:41.000Z",
    "text": "Obviamente no le quiero quitar merito a Adeyemi, hizo un golazo, al alcance de pocos delanteros.\nLo mejor de todo es que tiene 21 años y ya hace esas barbaridades y ademas en que partido.\n\nQue TALENTO tiene el Borussia Dortmund. https://t.co/F9EsjYILdl",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -11749,7 +11779,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Bundesliga"
+   "lliga": "Bundesliga",
+   "a": "EduRuizzz"
   },
   "1625966478213189632": {
    "id": "1625966478213189632",
@@ -11785,7 +11816,7 @@
    "url": "https://x.com/EduRuizzz/status/1625967712173260828",
    "data": "2023-02-15T21:18:06.000Z",
    "text": "Si miramos sus numeros no nos definen su temporada. Pero Guardiola no lo queria ara goles lo queria y lo quiere para que los genere y sea una pesadilla para el equipo rival.\nLa temporada pasada vimos algunas pinceladas, pero lo de esta temporada esta siendo una obra de arte.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11807,14 +11838,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1625968587281235980": {
    "id": "1625968587281235980",
    "url": "https://x.com/EduRuizzz/status/1625968587281235980",
    "data": "2023-02-15T21:21:34.000Z",
    "text": "Esto ha hecho que sea parte del onze inicial de los sky blue, quitándole e el sitio a Foden, que no estamos viendo su mejor version, y el mister español otorgándole el rol de revulsivo.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11836,14 +11868,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1626108712262705154": {
    "id": "1626108712262705154",
    "url": "https://x.com/EduRuizzz/status/1626108712262705154",
    "data": "2023-02-16T06:38:23.000Z",
    "text": "ESTADÍSTICAS DEL PARTIDO DEL INGLES.\n1 gol (solo un disparo)\n78.9% de pases precisos\n4/4 en regates completados\n5/6 en duelos por el suelo\n1/5 en duelos aéreos\n\nUno de los mejores partidos que recuerdo de Jack Grealish en el Manchester City.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11865,7 +11898,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1625962007273799680": {
    "id": "1625962007273799680",
@@ -11901,7 +11935,7 @@
    "url": "https://x.com/EduRuizzz/status/1625964249234243603",
    "data": "2023-02-15T21:04:20.000Z",
    "text": "El primer gol del partido, firmado por el belga, viene de un despeje de Ederson y gracias a la presencia de Haaland hace que Saliba haya de perder su posicion para que el noruego no se pueda girar, y a continuacion el error gravísimo de Tomyasu que le costo el gol al Arsenal.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11923,7 +11957,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1625744777697234944": {
    "id": "1625744777697234944",
@@ -11959,7 +11994,7 @@
    "url": "https://x.com/EduRuizzz/status/1625747420234539008",
    "data": "2023-02-15T06:42:44.000Z",
    "text": "En muchas acciones vimos a muchos jugadores parisinos haciendo sus propias jugadas.\nEstas jugadas contra algunos equipos de la ligue 1, sin faltar al respeto, te pueden salir bien  pero contra el Bayern la cosa esta mas complicada.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -11981,7 +12016,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Bundesliga"
+   "lliga": "Bundesliga",
+   "a": "EduRuizzz"
   },
   "1625743588448411648": {
    "id": "1625743588448411648",
@@ -12010,7 +12046,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "Omar90900870"
   },
   "2116525328994869411": {
    "id": "2116525328994869411",
@@ -17810,7 +17847,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "undoblepivote"
   },
   "1974516911976464796": {
    "id": "1974516911976464796",
@@ -20108,7 +20146,7 @@
    "url": "https://x.com/EduRuizzz/status/1887931200708239621",
    "data": "2025-02-07T18:27:28.000Z",
    "text": "[sobre la situació] Estem bé, es dramatitza massa la situació. Estem allí. La segona part vs UESA ens mereixíem més.\nHem de remar tots en la mateixa direcció, equip i afició. \n[sobre la clarificació] està tot molt igualat, en algun moment es trencarà.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -20130,14 +20168,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1887931197138911479": {
    "id": "1887931197138911479",
    "url": "https://x.com/EduRuizzz/status/1887931197138911479",
    "data": "2025-02-07T18:27:28.000Z",
    "text": "[sobre el mercat] Hem millorat la plantilla i hem portat perfils que no teníem.\n[sobre Unax i Joaquín] Unax té molt gol i Joaquín aporta coses que altres jugadors no tenen. És molt vertical.",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -20159,7 +20198,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1887849597629784311": {
    "id": "1887849597629784311",
@@ -22073,7 +22113,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Lleida CF"
+   "lliga": "Lleida CF",
+   "a": "hasbullversion"
   },
   "1876700492467671077": {
    "id": "1876700492467671077",
@@ -22102,7 +22143,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "MandoSanabria_"
   },
   "1876680197627351419": {
    "id": "1876680197627351419",
@@ -22167,7 +22209,7 @@
    "url": "https://x.com/EduRuizzz/status/1876612297046843879",
    "data": "2025-01-07T12:50:12.000Z",
    "text": "Hasta aquí los apodos de los clubes italianos, si te ha gustado házmelo saber en forma de MG, Follow o RT.\n\n🇮🇹⚽️",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "text",
    "cita": "",
    "historial": [
@@ -22189,14 +22231,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876612292789584220": {
    "id": "1876612292789584220",
    "url": "https://x.com/EduRuizzz/status/1876612292789584220",
    "data": "2025-01-07T12:50:11.000Z",
    "text": "HELLAS VERONA 🟡🔵\n\nEl club recibe el mote de HELLAS (Hellas), que hace referencia a la antigua region de Hellas, que es el nombre antiguo de Grecia. También tiene otro apodo: GIALLOBLU (amarillo y azules) que define su vestimenta habitual. https://t.co/Q8WzicAvFr",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22218,14 +22261,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876612234715042272": {
    "id": "1876612234715042272",
    "url": "https://x.com/EduRuizzz/status/1876612234715042272",
    "data": "2025-01-07T12:49:57.000Z",
    "text": "NÁPOLES 🧜‍♀️\n\nEl apodo de la ciudad del sur hace referencia a una mitología griega: PARTENOPEI (partenopoes). Cuentan que Partenopei era una sirena que fue arrastrada hasta la costa de Nápoles después de fracasar en seducir a Ulises. Su cuerpo fue enterrado en la ciudad del sur. https://t.co/s5mAie3oeX",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22247,14 +22291,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876612283830567314": {
    "id": "1876612283830567314",
    "url": "https://x.com/EduRuizzz/status/1876612283830567314",
    "data": "2025-01-07T12:50:08.000Z",
    "text": "VENEZIA 💦\n\nLa ciudad de Venezia es conocida por sus canales y esto da lugar al mote del club de fútbol: LAGUNARI (lagunares). También se les llama LEONI ALTI (leones alados), ya que el león de San Marco es el patrón de la ciudad. https://t.co/ltBQSenoqr",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22276,14 +22321,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876612225252905325": {
    "id": "1876612225252905325",
    "url": "https://x.com/EduRuizzz/status/1876612225252905325",
    "data": "2025-01-07T12:49:54.000Z",
    "text": "MONZA  ⚪️🔴\n\nEl apodo del equipo donde se sitúa el famoso circuito de F1, hace referencia a sus colores: BIANCOROSSI (blanquirojos). Otro mote que tiene el club es en honor a la espada que aparece en el escudo: VISCONTEI. https://t.co/UDN9jAWcqF",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22305,14 +22351,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "EduRuizzz"
   },
   "1876612199311126867": {
    "id": "1876612199311126867",
    "url": "https://x.com/EduRuizzz/status/1876612199311126867",
    "data": "2025-01-07T12:49:48.000Z",
    "text": "LAZIO 🦅\n\nEl escudo del club de Roma ya nos da una pista de su apodo: AQUILE (águila). Los creadores del club pusieron esa águila en el escudo en homenaje a Zeus, Dios del cielo. https://t.co/IJLRjuD5Vu",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22334,14 +22381,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Serie A"
+   "lliga": "Serie A",
+   "a": "EduRuizzz"
   },
   "1876612191086149833": {
    "id": "1876612191086149833",
    "url": "https://x.com/EduRuizzz/status/1876612191086149833",
    "data": "2025-01-07T12:49:46.000Z",
    "text": "JUVENTUS 👵\n\nHay varias teorías del apodo de VECCHIA SIGNORA (vieja señora):\n-Los propietarios eran de clase alta y los aficionados los llaman de tal manera.\n- En el S.XX los propietarios de FIAT salvaron al club y los aficionados en forma de agradecimiento les llamaron así. https://t.co/VhDd3qzhqA",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -22363,7 +22411,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Serie A"
+   "lliga": "Serie A",
+   "a": "EduRuizzz"
   },
   "1876386708511461789": {
    "id": "1876386708511461789",
@@ -22595,7 +22644,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Altres"
+   "lliga": "Altres",
+   "a": "JoseAChozas"
   },
   "1876361156799185069": {
    "id": "1876361156799185069",
@@ -23530,7 +23580,7 @@
    "url": "https://x.com/EduRuizzz/status/1874043653402046529",
    "data": "2024-12-31T10:43:19.000Z",
    "text": "CARLOS BALEBA- 20 años\n\nEl jugador del Brighton  está siendo un futbolista que se está asentando muy bien a la Premier.\nSu calidad con el balón para conducir, pasarla o golpear y su trabajo a la hora defender hacen de él un chico muy completo(box to box). https://t.co/RGfvCg0fa6",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -23552,14 +23602,15 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1874043643960475981": {
    "id": "1874043643960475981",
    "url": "https://x.com/EduRuizzz/status/1874043643960475981",
    "data": "2024-12-31T10:43:17.000Z",
    "text": "LEWIS-SKELLY- 18 años\n\nEl jugador del Arsenal empieza a ser importante en el equipo de Arteta y el está demostrando.\nEl lateral inglés destaca por su físico y su buen trato de balón, por eso el técnico español lo pone muchas veces por dentro cuando los gunner tienen el esférico. https://t.co/uNwpYPfSwD",
-   "tipus": "resposta",
+   "tipus": "fil",
    "media": "imatge",
    "cita": "",
    "historial": [
@@ -23581,7 +23632,8 @@
     "q": 0,
     "b": 0
    },
-   "lliga": "Premier League"
+   "lliga": "Premier League",
+   "a": "EduRuizzz"
   },
   "1868395329579794545": {
    "id": "1868395329579794545",
