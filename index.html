@@ -156,7 +156,7 @@
   <div class="rang" id="rang"><button data-d="30">1M</button><button data-d="91">3M</button><button data-d="182">6M</button><button data-d="365">1A</button><button data-d="0" class="on">Tot</button><span id="rangTxt"></span></div>
   <div class="grid2">
     <div class="panel ample"><h3>Activitat i creixement, mes a mes</h3><p>A dalt, les visualitzacions que han tingut els tuits publicats cada mes; a baix, quants tuits va publicar. La franja petita del final són els seguidors guanyats (estimació fins al 2026).</p><div class="cv molt" id="gTemps"></div></div>
-    <div class="panel ample"><h3>Abast × ressonància</h3><p>Cada punt és un tuit. Dreta = més visualitzacions (escala logarítmica); amunt = més engagement. Les línies marquen la mediana: <b>èxits</b> (molta gent i molta reacció), <b>nínxol</b> (poca gent però molt implicada), <b>abast buit</b> (molta gent però poca reacció) i <b>fluixos</b>. Els punts buits són tuits de menys de 48 h. Clica un punt per obrir-lo a X.</p><div class="cv alt" id="gMapa"></div></div>
+    <div class="panel ample"><h3>Abast × ressonància</h3><p>Cada punt és un tuit. Dreta = més visualitzacions (escala logarítmica); amunt = més engagement. Les línies marquen la mediana: <b>èxits</b> (molta gent i molta reacció), <b>nínxol</b> (poca gent però molt implicada), <b>abast buit</b> (molta gent però poca reacció) i <b>fluixos</b>. Les corbes de l'esquerra són tuits amb 1, 2 o 3 interaccions, i la fila de baix, els que no en tenen cap. Els punts buits són tuits de menys de 48 h. Clica un punt per obrir-lo a X.</p><div class="cv alt" id="gMapa"></div></div>
     <div class="panel ample"><h3>En directe o després del partit</h3><p>Tuits publicats en ràfega durant un partit (5 o més en menys de 2 hores, o amb el codi del partit, p. ex. #ARSMCI) comparats amb la resta.</p><div class="kpis mini" id="kpisDirecte"></div><div class="cv baix" id="gDirecte"></div></div>
   </div>
 
@@ -430,15 +430,25 @@
       // abast × ressonància
       var mv=medV(ok)||1, me=mediana(ok.map(function(t){return t.er}))||0;
       var temes=Object.keys(COL).filter(function(x){return sel.some(function(t){return t.lliga===x})});
-      var gM=grafic("gMapa",{grid:{left:MOB?38:52,right:MOB?12:60,top:MOB?44:40,bottom:44},
+      var vs=ok.map(function(t){return Math.max(1,t.m.v)}), ers=ok.map(function(t){return t.er}).sort(function(a,b){return a-b});
+      var xmin=Math.pow(10,Math.floor(Math.log10(Math.min.apply(null,vs.concat([10]))))), xmax=Math.pow(10,Math.ceil(Math.log10(Math.max.apply(null,vs.concat([100])))));
+      var ymax=Math.max(5,Math.ceil((ers.length?ers[Math.floor(ers.length*.97)]:5)*1.15));
+      var caixa={backgroundColor:TC["--card"],padding:[3,7],borderRadius:6,borderColor:TC["--line"],borderWidth:1};
+      var quad=function(nom,pos,col){return {name:nom,itemStyle:{color:col||"transparent"},label:Object.assign({show:true,position:pos,formatter:nom,color:TC["--ink"],fontSize:MOB?10:12,fontWeight:700,distance:6},caixa)}};
+      var gM=grafic("gMapa",{grid:{left:MOB?38:52,right:MOB?12:24,top:MOB?54:40,bottom:44},
         legend:{type:"scroll",top:0,textStyle:{color:TC["--mut"],fontSize:MOB?10:12},pageTextStyle:{color:TC["--mut"]},itemWidth:10,itemHeight:10,data:temes},
         tooltip:Object.assign(tip(),{trigger:"item",formatter:function(p){var t=p.data&&p.data.t;if(!t)return "";return "<b>"+dCurta(t.data,true)+"</b> · "+esc(t.lliga)+" · "+NOMS[t.tipus]+" "+MED[t.media]+(t.mad?" · <i>madurant</i>":"")+"<br>"+esc(Array.from(t.text).slice(0,140).join(""))+(Array.from(t.text).length>140?"…":"")+"<br><br>👁 "+nf.format(t.m.v)+" · ❤️ "+nf.format(t.m.l)+" · 🔁 "+nf.format(t.m.rt+t.m.q)+" · 💬 "+nf.format(t.m.r)+" · 🔖 "+nf.format(t.m.b)+"<br><b>Engagement "+pf.format(t.er)+" %</b>"}}),
-        xAxis:{type:"log",name:"visualitzacions",nameLocation:"middle",nameGap:26,nameTextStyle:{color:TC["--mut"],fontSize:11},min:1,axisLabel:{color:TC["--mut"],fontSize:MOB?10:12,hideOverlap:true,formatter:function(v){return v>=1000?(v/1000)+"k":v}},splitLine:{lineStyle:{color:TC["--line"]}},axisLine:{lineStyle:{color:TC["--line"]}}},
-        yAxis:eixValor("engagement %",{min:0,max:function(v){return Math.min(v.max,Math.max(15,me*5))}}),
-        series:temes.map(function(l,i){return {name:l,type:"scatter",symbolSize:9,itemStyle:{color:COL[l],opacity:.85},
-          data:sel.filter(function(t){return t.lliga===l}).map(function(t){return {value:[Math.max(1,t.m.v),+t.er.toFixed(2)],t:t,itemStyle:t.mad?{color:"transparent",borderColor:COL[l],borderWidth:1.5}:undefined}}),
-          markLine:i?undefined:{silent:true,symbol:"none",lineStyle:{color:TC["--mut"],type:"dashed",width:1},label:{show:!MOB,color:TC["--mut"],fontSize:10},data:[{xAxis:mv,label:{formatter:"mediana vistes"}},{yAxis:+me.toFixed(2),label:{formatter:"mediana eng."}}]}}}),
-        graphic:[["Nínxol","left:"+(MOB?44:62)+",top:"+(MOB?50:46)],["Èxits","right:"+(MOB?16:66)+",top:"+(MOB?50:46)],["Fluixos","left:"+(MOB?44:62)+",bottom:52"],["Abast buit","right:"+(MOB?16:66)+",bottom:52"]].map(function(x){var o={type:"text",style:{text:x[0],fill:TC["--mut"],fontSize:MOB?10:12,fontWeight:600,opacity:.8}};x[1].split(",").forEach(function(kv){var p=kv.split(":");o[p[0]]=+p[1]});return o})
+        xAxis:{type:"log",name:"visualitzacions",nameLocation:"middle",nameGap:26,nameTextStyle:{color:TC["--mut"],fontSize:11},min:xmin,max:xmax,axisLabel:{color:TC["--mut"],fontSize:MOB?10:12,hideOverlap:true,formatter:function(v){return v>=1e6?(v/1e6)+"M":v>=1000?(v/1000)+"k":v}},splitLine:{lineStyle:{color:TC["--line"]}},axisLine:{lineStyle:{color:TC["--line"]}}},
+        yAxis:eixValor("engagement %",{min:0,max:ymax}),
+        series:temes.map(function(l,i){return {name:l,type:"scatter",symbolSize:MOB?5:7,z:3,itemStyle:{color:COL[l],opacity:.6},emphasis:{scale:1.8,itemStyle:{opacity:1}},
+          data:sel.filter(function(t){return t.lliga===l}).map(function(t){var y=+t.er.toFixed(2),fora=y>ymax;return {value:[Math.max(1,t.m.v),fora?ymax:y],t:t,symbol:fora?"triangle":"circle",itemStyle:t.mad?{color:"transparent",borderColor:COL[l],borderWidth:1.5,opacity:1}:undefined}}),
+          markArea:i?undefined:{silent:true,z:1,data:[
+            [Object.assign({coord:[xmin,me]},quad("Nínxol","insideTopLeft")),{coord:[mv,ymax]}],
+            [Object.assign({coord:[mv,me]},quad("Èxits","insideTopRight","rgba(0,186,124,.06)")),{coord:[xmax,ymax]}],
+            [Object.assign({coord:[xmin,0]},quad("Fluixos","insideBottomLeft")),{coord:[mv,me]}],
+            [Object.assign({coord:[mv,0]},quad("Abast buit","insideBottomRight")),{coord:[xmax,me]}]]},
+          markLine:i?undefined:{silent:true,symbol:"none",z:2,lineStyle:{color:TC["--mut"],type:"dashed",width:1},label:Object.assign({show:!MOB,color:TC["--mut"],fontSize:10},caixa),data:[{xAxis:mv,label:{position:"end",formatter:"mediana: "+nf.format(Math.round(mv))+" vistes"}},{yAxis:+me.toFixed(2),label:{position:"insideEndTop",formatter:"mediana: "+pf.format(me)+" %"}}]}}}),
+        graphic:[{type:"text",right:MOB?12:24,bottom:8,z:10,invisible:!ers.length||ers[ers.length-1]<=ymax,style:{text:"▲ per sobre de "+ymax+" %",fill:TC["--mut"],fontSize:10}}]
       });
       gM.on("click",function(p){if(p.data&&p.data.t)window.open(p.data.t.url,"_blank","noopener")});
 
