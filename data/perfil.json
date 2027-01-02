@@ -22,76 +22,292 @@
  "estimacio": [
   {
    "mes": "2022-09",
-   "nous": 14
+   "nous": 8,
+   "min": 14,
+   "max": 1
+  },
+  {
+   "mes": "2022-10",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2022-11",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2022-12",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-01",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-03",
+   "nous": 0,
+   "min": 0,
+   "max": 1
   },
   {
    "mes": "2023-04",
-   "nous": 4
+   "nous": 2,
+   "min": 4,
+   "max": 1
+  },
+  {
+   "mes": "2023-05",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-06",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-08",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-09",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-10",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-11",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2023-12",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2024-02",
+   "nous": 0,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2024-03",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2024-04",
+   "nous": 1,
+   "min": 0,
+   "max": 1
+  },
+  {
+   "mes": "2024-05",
+   "nous": 0,
+   "min": 0,
+   "max": 1
   },
   {
    "mes": "2024-07",
-   "nous": 10
+   "nous": 8,
+   "min": 10,
+   "max": 5
   },
   {
    "mes": "2024-08",
-   "nous": 14
+   "nous": 9,
+   "min": 14,
+   "max": 5
+  },
+  {
+   "mes": "2024-09",
+   "nous": 3,
+   "min": 0,
+   "max": 5
+  },
+  {
+   "mes": "2024-10",
+   "nous": 2,
+   "min": 0,
+   "max": 5
+  },
+  {
+   "mes": "2024-11",
+   "nous": 2,
+   "min": 0,
+   "max": 4
   },
   {
    "mes": "2024-12",
-   "nous": 33
+   "nous": 24,
+   "min": 33,
+   "max": 14
   },
   {
    "mes": "2025-01",
-   "nous": 149
+   "nous": 81,
+   "min": 149,
+   "max": 14
   },
   {
    "mes": "2025-02",
-   "nous": 17
+   "nous": 15,
+   "min": 17,
+   "max": 14
   },
   {
    "mes": "2025-03",
-   "nous": 9
+   "nous": 12,
+   "min": 9,
+   "max": 14
+  },
+  {
+   "mes": "2025-04",
+   "nous": 7,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2025-05",
-   "nous": 2
+   "nous": 8,
+   "min": 2,
+   "max": 14
   },
   {
    "mes": "2025-06",
-   "nous": 6
+   "nous": 10,
+   "min": 6,
+   "max": 14
+  },
+  {
+   "mes": "2025-07",
+   "nous": 7,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2025-08",
-   "nous": 10
+   "nous": 12,
+   "min": 10,
+   "max": 14
   },
   {
    "mes": "2025-09",
-   "nous": 48
+   "nous": 31,
+   "min": 48,
+   "max": 14
+  },
+  {
+   "mes": "2025-10",
+   "nous": 7,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2025-11",
-   "nous": 5
+   "nous": 10,
+   "min": 5,
+   "max": 14
+  },
+  {
+   "mes": "2025-12",
+   "nous": 6,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2026-01",
-   "nous": 4
+   "nous": 10,
+   "min": 4,
+   "max": 14
+  },
+  {
+   "mes": "2026-02",
+   "nous": 6,
+   "min": 0,
+   "max": 14
+  },
+  {
+   "mes": "2026-03",
+   "nous": 8,
+   "min": 0,
+   "max": 14
+  },
+  {
+   "mes": "2026-04",
+   "nous": 6,
+   "min": 0,
+   "max": 14
+  },
+  {
+   "mes": "2026-05",
+   "nous": 8,
+   "min": 0,
+   "max": 14
+  },
+  {
+   "mes": "2026-06",
+   "nous": 6,
+   "min": 0,
+   "max": 14
+  },
+  {
+   "mes": "2026-07",
+   "nous": 8,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2026-08",
-   "nous": 25
+   "nous": 19,
+   "min": 25,
+   "max": 14
+  },
+  {
+   "mes": "2026-09",
+   "nous": 7,
+   "min": 0,
+   "max": 14
   },
   {
    "mes": "2026-10",
-   "nous": 34
+   "nous": 34,
+   "min": 34,
+   "max": 34
   },
   {
    "mes": "2026-11",
-   "nous": 96
+   "nous": 76,
+   "min": 96,
+   "max": 55
   },
   {
    "mes": "2026-12",
-   "nous": 13
+   "nous": 33,
+   "min": 13,
+   "max": 54
   }
  ],
- "estimacioNota": "Estimació (2 gen 2027) a partir de l'ordre de la llista de 493 seguidors i del mes de creació de cada compte: data més primerenca possible de cada seguiment."
+ "estimacioNota": "Estimació (2 gen 2027) amb la llista de 493 seguidors: cada seguiment és posterior a la creació del compte que segueix i a l'anterior de la llista. 'min' = data més primerenca possible; 'max' = ritme constant entre punts segurs; 'nous' = punt mig."
 }
