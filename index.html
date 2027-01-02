@@ -118,6 +118,7 @@
     <div class="panel ample"><h3>Cada tuit en el temps</h3><p>Cada punt és un tuit: alçada = engagement, mida = visualitzacions, color = tema. La línia és la mitjana mòbil dels últims 10 tuits. Clica un punt per obrir-lo a X.</p><div class="cv alt" id="gTemps"></div></div>
     <div class="panel"><h3>Visualitzacions i tuits per setmana</h3><p>Barres: visualitzacions de la setmana · línia: tuits publicats.</p><div class="cv" id="gVistes"></div></div>
     <div class="panel"><h3>Seguidors</h3><p>Una lectura cada dia des de l'1 de gener de 2027.</p><div class="cv" id="gSeg"></div></div>
+    <div class="panel ample"><h3>Seguidors guanyats per mes</h3><p id="gSegMesTxt">Diferència entre l'última lectura de cada mes i la del mes anterior. Verd: guanyats · vermell: perduts.</p><div class="cv" id="gSegMes"></div></div>
   </div>
 
   <h2 id="temes">De què parla i què funciona</h2>
@@ -288,6 +289,25 @@
       series:[{type:"line",smooth:true,symbolSize:6,data:L.map(function(l){return [Date.parse(l.d),l.seguidors]}),lineStyle:{color:"#1d9bf0",width:2},itemStyle:{color:"#1d9bf0"},areaStyle:{color:"rgba(29,155,240,.15)"}}]
     });
     echarts.connect([gT,gV,gS]);
+
+    // seguidors guanyats per mes: última lectura del mes − última del mes anterior
+    (function(){
+      var ult={}; L.forEach(function(l){ult[l.d.slice(0,7)]=l.seguidors});
+      var mesos=Object.keys(ult).sort(), M=[];
+      mesos.forEach(function(m,i){ var ant = i? ult[mesos[i-1]] : L[0].seguidors; M.push({mes:m,n:ult[m]-ant,real:true}); });
+      // estimació del passat (si n'hi ha): P.estimacio = [{mes:"2023-05",nous:12}, …]
+      var E=(P.estimacio||[]).filter(function(e){return !ult[e.mes]}).map(function(e){return {mes:e.mes,n:e.nous,real:false}});
+      var tot=E.concat(M).sort(function(a,b){return a.mes<b.mes?-1:1});
+      if(E.length) $("gSegMesTxt").textContent="Des de l'1 de gener de 2027, diferència real entre lectures mensuals. Abans, estimació (barres clares) a partir de l'ordre de la llista de seguidors i de la data de creació de cada compte.";
+      var noms=["gen","febr","març","abr","maig","juny","jul","ag","set","oct","nov","des"];
+      var et=function(m){return noms[+m.slice(5)-1]+" "+m.slice(2,4)};
+      grafic("gSegMes",{grid:{left:44,right:18,top:24,bottom:28},
+        tooltip:Object.assign(tip(),{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){var x=tot[ps[0].dataIndex];return "<b>"+et(x.mes)+"</b><br>"+(x.n>=0?"+":"")+nf.format(x.n)+" seguidors"+(x.real?"":" <i>(estimació)</i>")}}),
+        xAxis:{type:"category",data:tot.map(function(x){return et(x.mes)}),axisLabel:{color:TC["--mut"]},axisLine:{lineStyle:{color:TC["--line"]}}},
+        yAxis:eixValor("",{minInterval:1}),
+        series:[{type:"bar",barMaxWidth:28,label:{show:tot.length<=24,position:"top",color:TC["--mut"],formatter:function(p){var v=tot[p.dataIndex].n;return (v>0?"+":"")+v}},
+          data:tot.map(function(x){return {value:x.n,itemStyle:{borderRadius:[3,3,0,0],color:x.n<0?"#f4212e":(x.real?"#00ba7c":"rgba(0,186,124,.35)")}}})}]});
+    })();
 
     // gràfics de temes, hora i format: segueixen el període triat
     function resums(){
