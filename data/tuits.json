@@ -54,15 +54,24 @@
      "r": 0,
      "q": 0,
      "b": 2
+    },
+    {
+     "d": "2027-01-02T08:00:59.028Z",
+     "v": 697,
+     "l": 13,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 4
     }
    ],
    "m": {
-    "v": 593,
-    "l": 11,
+    "v": 697,
+    "l": 13,
     "rt": 0,
     "r": 0,
     "q": 0,
-    "b": 2
+    "b": 4
    }
   },
   "2138669140336329185": {
@@ -127,15 +136,24 @@
      "r": 0,
      "q": 1,
      "b": 15
+    },
+    {
+     "d": "2027-01-02T08:00:59.028Z",
+     "v": 5993,
+     "l": 79,
+     "rt": 5,
+     "r": 0,
+     "q": 1,
+     "b": 40
     }
    ],
    "m": {
-    "v": 4053,
-    "l": 44,
+    "v": 5993,
+    "l": 79,
     "rt": 5,
     "r": 0,
     "q": 1,
-    "b": 15
+    "b": 40
    }
   },
   "2138395706587291877": {
@@ -7733,7 +7751,94 @@
     "q": 0,
     "b": 0
    }
+  },
+  "2139100636759363776": {
+   "id": "2139100636759363776",
+   "url": "https://x.com/EduRuizzz/status/2139100636759363776",
+   "data": "2027-01-01T20:45:09.000Z",
+   "text": "El gol de Okafor no se entiende sin el hombre al hombre, dejando libre a Hall, pero vigilado.\n\nEl no repliegue del Everton en salida ha provocado que entre pivotes y centrales toffees haya un espacio a aprovechar. Pero para poder hacerlo hay que ganar duelos y el Leeds lo hace. https://t.co/nM51WyPp63",
+   "tipus": "original",
+   "media": "imatge",
+   "cita": "",
+   "historial": [
+    {
+     "d": "2027-01-02T08:00:59.028Z",
+     "v": 637,
+     "l": 12,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 1
+    }
+   ],
+   "m": {
+    "v": 637,
+    "l": 12,
+    "rt": 0,
+    "r": 0,
+    "q": 0,
+    "b": 1
+   },
+   "lliga": "Premier League"
+  },
+  "2139096284363698338": {
+   "id": "2139096284363698338",
+   "url": "https://x.com/EduRuizzz/status/2139096284363698338",
+   "data": "2027-01-01T20:27:51.000Z",
+   "text": "Otra recuperación arriba, verticalidad, carrileros doblando a toda pastilla y LONGSTAFF se inventa un auténtico golazo. \n\nEl ocho del Leeds le sienta como anillo al dedo este sistema, es una pieza fundamental no solo por el gol. \n\nInfravalorado. https://t.co/61ujTcCzEy",
+   "tipus": "original",
+   "media": "imatge",
+   "cita": "",
+   "historial": [
+    {
+     "d": "2027-01-02T08:00:59.028Z",
+     "v": 491,
+     "l": 31,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 1
+    }
+   ],
+   "m": {
+    "v": 491,
+    "l": 31,
+    "rt": 0,
+    "r": 0,
+    "q": 0,
+    "b": 1
+   },
+   "lliga": "Premier League"
+  },
+  "2139092463247896782": {
+   "id": "2139092463247896782",
+   "url": "https://x.com/EduRuizzz/status/2139092463247896782",
+   "data": "2027-01-01T20:12:40.000Z",
+   "text": "Como ha mordido el Leeds para que Okafor marque el primer gol de 2026. Golazo.\nPresión sobre los dos centrales que obliga a Pickford a lanzar en largo y alli los de Farke salen ganando siempre.",
+   "tipus": "original",
+   "media": "text",
+   "cita": "",
+   "historial": [
+    {
+     "d": "2027-01-02T08:00:59.028Z",
+     "v": 374,
+     "l": 5,
+     "rt": 0,
+     "r": 0,
+     "q": 0,
+     "b": 0
+    }
+   ],
+   "m": {
+    "v": 374,
+    "l": 5,
+    "rt": 0,
+    "r": 0,
+    "q": 0,
+    "b": 0
+   },
+   "lliga": "Premier League"
   }
  },
- "actualitzat": "2027-01-01T12:08:26.766Z"
+ "actualitzat": "2027-01-02T08:00:59.028Z"
 }
