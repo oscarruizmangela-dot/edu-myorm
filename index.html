@@ -60,7 +60,7 @@
   .panel h3{margin:0 0 4px;font-size:1rem}
   .panel p{margin:0 0 10px;color:var(--mut);font-size:.85rem}
   .dades{margin-bottom:28px}.dades p{color:var(--ink);font-size:.92rem;line-height:1.5}.dades ul{margin:6px 0 12px 18px;padding:0;font-size:.92rem;line-height:1.55}
-  .barra{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:10px 0 6px;background:var(--line)}.barra i{display:block;height:100%}
+  .cobbarra{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:10px 0 6px;background:var(--line)}.cobbarra i{display:block;height:100%}
   .llegenda{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--mut);margin-bottom:12px}.llegenda span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}
   .cv{position:relative;height:270px}
   .cv.alt{height:380px}
@@ -239,7 +239,7 @@
       var seg=[[amb,"#1d9bf0","Analitzats (amb visualitzacions)"],[propis-amb,"#8ecdf8","Propis sense visualitzacions"],[c.repost,"#f91880","Reposts recollits"],[resta,"#cfd9de","Encara no recollits (sobretot reposts)"]];
       $("cobertura").innerHTML=
         '<p>El perfil d\'X diu que l\'Edu té <b>'+nf.format(tot)+' publicacions</b>. Aquest número ho compta tot: els seus tuits, les respostes a altres comptes i els <b>reposts</b> (tuits d\'altres que ell comparteix). Aquí n\'analitzem <b>'+nf.format(amb)+'</b> ('+pc(amb)+').</p>'+
-        '<div class="barra">'+seg.map(function(x){return '<i style="width:'+(tot?100*x[0]/tot:0)+'%;background:'+x[1]+'" title="'+x[2]+': '+nf.format(x[0])+'"></i>'}).join("")+'</div>'+
+        '<div class="cobbarra">'+seg.map(function(x){return '<i style="width:'+(tot?100*x[0]/tot:0)+'%;background:'+x[1]+'" title="'+x[2]+': '+nf.format(x[0])+'"></i>'}).join("")+'</div>'+
         '<div class="llegenda">'+seg.map(function(x){return '<span style="--c:'+x[1]+'">'+x[2]+': <b>'+nf.format(x[0])+'</b></span>'}).join("")+'</div>'+
         '<p><b>Per què no els 3.000:</b></p><ul>'+
         '<li><b>Els reposts no s\'analitzen.</b> Els m\'agrada i les visualitzacions d\'un repost són del tuit original, no de l\'Edu, i barrejar-los falsejaria l\'engagement. Són la part més gran de la resta.</li>'+
