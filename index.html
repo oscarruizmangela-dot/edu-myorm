@@ -227,7 +227,7 @@
                fetch("data/perfil.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null})])
   .then(function(res){ var T=res[0], P=res[1];
     if(!T||!P){ $("kpis").innerHTML='<div class="buit">Encara no hi ha dades. La primera lectura arriba amb la propera execució diària.</div>'; return; }
-    window.__actualitzat = T.actualitzat;
+    window.__actualitzat = T.actualitzat; window.__arxiu = T.arxiu;
     pinta(Object.values(T.tuits), P, T.actualitzat);
   }).catch(function(){ $("kpis").innerHTML='<div class="buit">No s\'han pogut carregar les dades.</div>'; });
 
@@ -259,17 +259,18 @@
       var propis=c.original+c.cita+c.resposta+c.fil, amb=tuits.length, resta=Math.max(0,tot-propis-c.repost);
       var anys={}; tots.forEach(function(t){if(t.tipus!=="repost"){var y=t.data.slice(0,4);anys[y]=(anys[y]||0)+1}});
       var pc=function(n){return tot? (100*n/tot).toFixed(1).replace(".",",")+" %" : ""};
-      var seg=[[amb,"#1d9bf0","Analitzats (amb visualitzacions)"],[propis-amb,"#8ecdf8","Propis sense visualitzacions"],[c.repost,"#f91880","Reposts recollits"],[resta,"#cfd9de","Encara no recollits (sobretot reposts)"]];
+      var seg=[[amb,"#1d9bf0","Analitzats (amb visualitzacions)"],[propis-amb,"#8ecdf8","Propis sense visualitzacions"],[c.repost,"#f91880","Reposts"],[resta,"#cfd9de","No recollits"]];
+      var arx=window.__arxiu;
       $("cobertura").innerHTML=
-        '<p>El perfil d\'X diu que l\'Edu té <b>'+nf.format(tot)+' publicacions</b>. Aquest número ho compta tot: els seus tuits, les respostes a altres comptes i els <b>reposts</b> (tuits d\'altres que ell comparteix). Aquí n\'analitzem <b>'+nf.format(amb)+'</b> ('+pc(amb)+').</p>'+
+        '<p>El perfil d\'X diu que l\'Edu té <b>'+nf.format(tot)+' publicacions</b>: els seus tuits, les respostes a altres comptes i els <b>reposts</b> (tuits d\'altres que ell comparteix). Aquí n\'analitzem <b>'+nf.format(amb)+'</b> ('+pc(amb)+').</p>'+
         '<div class="cobbarra">'+seg.map(function(x){return '<i style="width:'+(tot?100*x[0]/tot:0)+'%;background:'+x[1]+'" title="'+x[2]+': '+nf.format(x[0])+'"></i>'}).join("")+'</div>'+
         '<div class="llegenda">'+seg.map(function(x){return '<span style="--c:'+x[1]+'">'+x[2]+': <b>'+nf.format(x[0])+'</b></span>'}).join("")+'</div>'+
-        '<p><b>Per què no els 3.000:</b></p><ul>'+
-        '<li><b>Els reposts no s\'analitzen.</b> Els m\'agrada i les visualitzacions d\'un repost són del tuit original, no de l\'Edu, i barrejar-los falsejaria l\'engagement. Són la part més gran de la resta.</li>'+
-        '<li><b>Tuits propis recollits: '+nf.format(propis)+'</b> ('+nf.format(c.original)+' originals, '+nf.format(c.cita)+' cites, '+nf.format(c.fil)+' tuits de fil i '+nf.format(c.resposta)+' respostes a altres comptes). Per anys: '+Object.keys(anys).sort().map(function(y){return y+': '+anys[y]}).join(" · ")+'.</li>'+
-        '<li><b>Sense visualitzacions: '+nf.format(propis-amb)+'.</b> Són sobretot tuits antics; X no en dona la xifra i per això no entren als càlculs.</li>'+
-        '<li><b>Encara en falten.</b> L\'historial s\'ha recollit amb la cerca d\'X quinzena a quinzena; X no retorna tots els tuits (aproximadament 3 de cada 4) i la part anterior a l\'octubre del 2024 encara no està completa. L\'arxiu de dades d\'X, quan arribi, omplirà els buits.</li>'+
-        '</ul><p><b>Com s\'actualitza:</b> cada dia a les 7:17 es llegeixen automàticament els 40 tuits més recents (amb les visualitzacions del moment) i el nombre de seguidors. El botó «↻ Actualitza» ho fa a demanda. Les visualitzacions dels tuits antics són les del 2 de gener de 2027.</p>';
+        '<p><b>Què hi ha i què no:</b></p><ul>'+
+        '<li><b>Tuits propis: '+nf.format(propis)+'</b> ('+nf.format(c.original)+' originals, '+nf.format(c.cita)+' cites, '+nf.format(c.fil)+' tuits de fil i '+nf.format(c.resposta)+' respostes a altres comptes). Per anys: '+Object.keys(anys).sort().map(function(y){return y+': '+anys[y]}).join(" · ")+'.</li>'+
+        '<li><b>Reposts: '+nf.format(c.repost)+'.</b> No s\'analitzen: els m\'agrada i les visualitzacions d\'un repost són del tuit original, no de l\'Edu, i barrejar-los falsejaria l\'engagement.</li>'+
+        '<li><b>Propis sense visualitzacions: '+nf.format(propis-amb)+'.</b> X no en dona la xifra (sobretot tuits antics o esborrats) i per això no entren als càlculs.</li>'+
+        (arx? '<li><b>Historial complet.</b> L\'historial ve de l\'arxiu de dades d\'X del '+new Date(arx.data).toLocaleDateString("ca-ES",{day:"numeric",month:"long",year:"numeric"})+' ('+nf.format(arx.publicacions)+' publicacions), amb les visualitzacions de cada tuit llegides el mateix dia.</li>' : '<li><b>Encara en falten.</b> L\'historial s\'ha recollit amb la cerca d\'X; l\'arxiu de dades d\'X omplirà els buits.</li>')+
+        '</ul><p><b>Com s\'actualitza:</b> cada dia a les 7:17 es llegeixen automàticament els 40 tuits més recents (amb les visualitzacions del moment) i el nombre de seguidors. El botó «↻ Actualitza» ho fa a demanda. Les visualitzacions dels tuits antics queden fixades amb l\'última lectura.</p>';
     })();
 
     // ---------- utilitats d'agregació ----------
@@ -481,7 +482,7 @@
         xAxis:eixValor("",{axisLabel:{color:TC["--mut"],formatter:function(v){return v+" %"}}}), yAxis:{type:"category",data:tk.map(function(k){return NL[k]}),axisLabel:{color:TC["--ink"]},axisLine:{lineStyle:{color:TC["--line"]}}},
         series:[{type:"bar",barMaxWidth:18,itemStyle:{color:"#7856ff",borderRadius:[0,4,4,0]},data:tk.map(function(k){return +st(T[k]).er.toFixed(2)}),
           label:{show:true,position:"right",color:TC["--mut"],formatter:function(p){var x=st(T[tk[p.dataIndex]]);return pf.format(x.er)+" % · 👁 "+nf.format(x.v)+" · "+x.n}}}]});
-      $("notaConv").textContent="Compte: la cerca d'X amb què s'ha recollit l'historial retorna poques respostes a altres comptes, i n'hi deu haver moltes més. Es completaran amb una cerca específica de respostes i amb l'arxiu d'X.";
+      $("notaConv").textContent=window.__arxiu?"Dades de l'arxiu complet d'X: l'Edu respon poc a altres comptes; la majoria de les seves publicacions són tuits propis i fils.":"Compte: la cerca d'X amb què s'ha recollit l'historial retorna poques respostes a altres comptes. Es completaran amb l'arxiu d'X.";
 
       // rànquing
       var p50=medV(ok)||0, grans=ok.filter(function(t){return t.m.v>=p50});
