@@ -48,7 +48,7 @@
   h2{font-size:1.3rem;font-weight:800;margin:40px 0 4px;scroll-margin-top:70px}
   .lead{color:var(--mut);max-width:760px;margin:22px 0 18px}
   .nota{color:var(--mut);font-size:.88rem;margin:0 0 14px}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
   .kpi small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
   .kpi b{display:block;font-size:1.9rem;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -297,12 +297,13 @@
     function segEn(ts){ // seguidors aproximats en una data (real si n'hi ha lectura, si no estimació)
       var r=null; L.forEach(function(l){if(Date.parse(l.d)<=ts)r=l.seguidors}); if(r!=null) return r;
       var v=0; EST.forEach(function(p){if(p[0]<=ts)v=p[1]}); return EST.length? v : null }
-    var EST=[]; (function(){ var E=(P.estimacio||[]).slice().sort(function(a,b){return a.mes<b.mes?-1:1}); if(!E.length||!L.length) return;
-      var tot=E.reduce(function(s,e){return s+e.nous},0), f=L[0].seguidors/tot, acc=0;
-      EST.push([Date.parse(E[0].mes+"-01T00:00:00Z"),0]);
-      E.forEach(function(e){acc+=e.nous; var y=+e.mes.slice(0,4), m=+e.mes.slice(5,7); EST.push([Date.UTC(y,m,1),Math.round(acc*f)])});
-      EST.push([Date.parse(L[0].d),L[0].seguidors]);
-      $("gSegTxt").textContent="Línia discontínua: evolució estimada des del 2022 (segons l'ordre de la llista de seguidors). Línia contínua: una lectura real cada dia des de l'1 de gener de 2027.";
+    var EST=[], ESTMIN=[], ESTMAX=[]; (function(){ var E=(P.estimacio||[]).slice().sort(function(a,b){return a.mes<b.mes?-1:1}); if(!E.length||!L.length) return;
+      var tot=E.reduce(function(s,e){return s+e.nous},0), f=L[0].seguidors/tot, acc=0, amn=0, amx=0, banda=E.some(function(e){return e.min!=null});
+      var t0=Date.parse(E[0].mes+"-01T00:00:00Z"); EST.push([t0,0]); ESTMIN.push([t0,0]); ESTMAX.push([t0,0]);
+      E.forEach(function(e){acc+=e.nous; amn+=(e.min||0); amx+=(e.max||0); var y=+e.mes.slice(0,4), m=+e.mes.slice(5,7), t=Date.UTC(y,m,1);
+        EST.push([t,Math.round(acc*f)]); if(banda){ESTMIN.push([t,Math.round(Math.min(amn,amx)*f)]);ESTMAX.push([t,Math.round(Math.max(amn,amx)*f)])}});
+      var tl=Date.parse(L[0].d); EST.push([tl,L[0].seguidors]); if(banda){ESTMIN.push([tl,L[0].seguidors]);ESTMAX.push([tl,L[0].seguidors])}else{ESTMIN=[];ESTMAX=[]}
+      $("gSegTxt").textContent=banda?"Abans del 2027 no hi ha lectures: la franja ombrejada és el marge possible, calculat amb l'ordre de la llista de seguidors (ningú no pot seguir abans de crear el compte), i la línia discontínua n'és el punt mig. Línia contínua: una lectura real cada dia des de l'1 de gener de 2027.":"Línia discontínua: evolució estimada des del 2022 (segons l'ordre de la llista de seguidors). Línia contínua: una lectura real cada dia des de l'1 de gener de 2027.";
     })();
 
     // ---------- resum del mes i KPIs ----------
@@ -310,6 +311,7 @@
     var s0=segEn(ARA-30*864e5), s1=seg, sB=segEn(ARA-60*864e5);
     var k = [
       ["Seguidors", seg!=null?nf.format(seg):"–", (s0!=null&&s1!=null? '<span class="'+(s1-s0>=0?"up":"down")+'">'+(s1-s0>=0?"+":"")+nf.format(s1-s0)+'</span> en 30 dies' : "")],
+      ["Tuits analitzats", nf.format(tuits.length), "de "+nf.format(P.lectures.length?(P.lectures[P.lectures.length-1].tuits||0):0)+" publicacions (els reposts no compten) · "+(tuits.length?"des del "+dataCurta(tuits[tuits.length-1].data):"")],
       ["Tuits (30 dies)", nf.format(A30.length), delta(A30.length,B30.length,true)],
       ["Visualitzacions per tuit", nf.format(Math.round(medV(A30.length?A30:tuits)||0)), "mediana"+(delta(medV(A30),medV(B30),true)?" · "+delta(medV(A30),medV(B30),true):"")],
       ["Engagement ponderat", erp(A30.length?A30:tuits)!=null? pf.format(erp(A30.length?A30:tuits))+" %" : "–", delta(erp(A30),erp(B30),false).replace(/(\d)</,"$1 pp<")],
@@ -369,11 +371,16 @@
     });
     var gS = grafic("gSeg",{
       grid:{left:52,right:18,top:24,bottom:28},
-      tooltip:Object.assign(tip(),{trigger:"axis",formatter:function(ps){var p=ps[ps.length-1];return dCurta(p.value[0],true)+"<br><b>"+nf.format(Math.round(p.value[1]))+"</b> seguidors"+(p.seriesName==="Estimació"?" <i>(estimació)</i>":"")}}),
-      legend:EST.length?{top:0,right:0,textStyle:{color:TC["--mut"]},itemWidth:14,itemHeight:8}:undefined,
+      tooltip:Object.assign(tip(),{trigger:"axis",formatter:function(ps){var r=ps.filter(function(p){return p.seriesName==="Lectures reals"})[0], e=ps.filter(function(p){return p.seriesName==="Estimació"})[0], t=(r||e||ps[0]).value[0];
+        if(r) return dCurta(t,true)+"<br><b>"+nf.format(r.value[1])+"</b> seguidors";
+        var mn=null,mx=null; ESTMIN.forEach(function(p,i){if(p[0]<=t){mn=p[1];mx=ESTMAX[i][1]}});
+        return dCurta(t,true)+"<br>Uns <b>"+nf.format(Math.round(e?e.value[1]:0))+"</b> seguidors <i>(estimació)</i>"+(mn!=null&&mx!=mn?"<br>marge: entre "+nf.format(mn)+" i "+nf.format(mx):"")}}),
+      legend:EST.length?{top:0,right:0,data:["Marge possible","Estimació","Lectures reals"],textStyle:{color:TC["--mut"]},itemWidth:14,itemHeight:8}:undefined,
       xAxis:eixTemps(5), yAxis:eixValor("",{min:0,minInterval:1}),
       dataZoom:[{type:"inside",filterMode:"none"}],
-      series:[{name:"Estimació",type:"line",step:"end",showSymbol:false,data:EST,lineStyle:{color:"#1d9bf0",width:1.5,type:"dashed"},areaStyle:{color:"rgba(29,155,240,.08)"}},
+      series:[{name:"marge",type:"line",stack:"banda",showSymbol:false,silent:true,data:ESTMIN,lineStyle:{opacity:0},tooltip:{show:false}},
+              {name:"Marge possible",type:"line",stack:"banda",showSymbol:false,silent:true,data:ESTMAX.map(function(p,i){return [p[0],p[1]-ESTMIN[i][1]]}),lineStyle:{opacity:0},itemStyle:{color:"rgba(29,155,240,.35)"},areaStyle:{color:"rgba(29,155,240,.18)"},tooltip:{show:false}},
+              {name:"Estimació",type:"line",smooth:.3,showSymbol:false,data:EST,lineStyle:{color:"#1d9bf0",width:1.5,type:"dashed"}},
               {name:"Lectures reals",type:"line",smooth:true,symbolSize:6,data:L.map(function(l){return [Date.parse(l.d),l.seguidors]}),lineStyle:{color:"#1d9bf0",width:2.5},itemStyle:{color:"#1d9bf0"},areaStyle:{color:"rgba(29,155,240,.18)"}}]
     });
     echarts.connect([gT,gS]);
